@@ -48,6 +48,7 @@ const canonical = new URL(cleanPath, Astro.site).href;
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d130f" media="(prefers-color-scheme: dark)" />
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Tóm tắt cho công cụ AI" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
