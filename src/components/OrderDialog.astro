@@ -11,6 +11,14 @@
     <label>Họ tên<input name="name" required autocomplete="name" maxlength="80" /></label>
     <label>Email nhận skill<input name="email" type="email" required autocomplete="email" maxlength="120" /></label>
     <label>Số điện thoại hoặc Zalo<input name="phone" type="tel" required autocomplete="tel" maxlength="20" /></label>
+    <div id="od-review" class="notice" hidden>
+      <b>Rà soát đơn hàng</b>
+      <div id="od-review-line"></div>
+    </div>
+    <label id="od-consent-wrap" style="display:flex;gap:10px;align-items:flex-start;font-weight:400" hidden>
+      <input type="checkbox" id="od-consent" name="consent" style="margin-top:4px;flex:none;width:18px;height:18px" />
+      <span>Tôi đã rà soát thông tin đơn hàng và đồng ý với <a href="/dieu-khoan" target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a>, <a href="/chinh-sach-gia" target="_blank" rel="noopener noreferrer">Chính sách giá</a>, <a href="/chinh-sach-hoan-tien-cham-dut-dich-vu" target="_blank" rel="noopener noreferrer">Chính sách hoàn tiền</a> và <a href="/quyen-va-nghia-vu-cua-cac-ben" target="_blank" rel="noopener noreferrer">Quyền và nghĩa vụ của các bên</a>.</span>
+    </label>
     <p class="form-msg" id="od-msg" role="status"></p>
     <button class="btn btn-primary" type="submit" id="od-submit"></button>
   </form>
@@ -20,6 +28,11 @@
   const form = document.getElementById('od-form');
   const msg = document.getElementById('od-msg');
   const submit = document.getElementById('od-submit');
+  const consent = document.getElementById('od-consent');
+  const consentWrap = document.getElementById('od-consent-wrap');
+  const review = document.getElementById('od-review');
+  const syncSubmit = () => { submit.disabled = form.mode.value === 'buy' && !consent.checked; };
+  consent.addEventListener('change', syncSubmit);
   dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
 
   document.addEventListener('click', (e) => {
@@ -35,12 +48,24 @@
     submit.textContent = mode === 'buy' ? 'Tạo đơn và lấy mã QR' : 'Đăng ký nhận tin';
     msg.textContent = '';
     msg.className = 'form-msg';
+    const buying = mode === 'buy';
+    consent.checked = false;
+    consentWrap.hidden = !buying;
+    review.hidden = !buying;
+    document.getElementById('od-review-line').textContent = buying ? `${btn.dataset.name}: ${btn.dataset.price}. Sản phẩm số giao qua email, không có phí vận chuyển.` : '';
+    syncSubmit();
     dlg.showModal();
   });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
+    data.consent = consent.checked;
+    if (data.mode === 'buy' && !data.consent) {
+      msg.textContent = 'Bạn cần tích đồng ý với điều khoản trước khi tạo đơn.';
+      msg.className = 'form-msg error';
+      return;
+    }
     if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || data.phone.replace(/\D/g, '').length < 9) {
       msg.textContent = 'Kiểm tra lại họ tên, email và số điện thoại (ít nhất 9 chữ số).';
       msg.className = 'form-msg error';
@@ -64,7 +89,7 @@
       msg.textContent = err.message;
       msg.className = 'form-msg error';
     } finally {
-      submit.disabled = false;
+      syncSubmit();
     }
   });
 </script>

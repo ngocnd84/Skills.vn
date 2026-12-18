@@ -285,3 +285,7 @@ dialog::backdrop { background: rgba(8, 20, 14, 0.55); }
 .card h2 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .card h2 a:hover { color: var(--accent-ink); }
 .card li a { position: relative; z-index: 1; }
+
+.legal-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+.legal-grid h2 { text-transform: uppercase; font-size: 0.85rem; }
+@media (max-width: 860px) { .legal-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,30 @@
+---
+import Policy from '../layouts/Policy.astro';
+import site from '../data/site.json';
+---
+<Policy title="Chính sách bảo mật thông tin cá nhân" description="Cách skills.vn thu thập, sử dụng, lưu trữ dữ liệu cá nhân và quy trình 4 bước để bạn yêu cầu hạn chế xử lý, xoá hoặc huỷ dữ liệu.">
+  <h2>1. Phạm vi</h2>
+  <p>Chính sách này quy định việc thu thập, sử dụng, lưu trữ, bảo vệ và giải quyết khiếu nại về dữ liệu cá nhân của khách hàng trên skills.vn, theo Điều 5 Nghị định 248/2026/NĐ-CP và pháp luật về bảo vệ dữ liệu cá nhân.</p>
+  <h2>2. Dữ liệu chúng tôi thu thập</h2>
+  <p>Khi bạn đặt mua, đăng ký nhận tin ra mắt, gửi yêu cầu dịch vụ hoặc góp skill, chúng tôi thu thập: họ tên, email, số điện thoại hoặc Zalo, nội dung đơn hàng, nội dung bạn gửi cho chúng tôi và thông tin xuất hoá đơn GTGT nếu bạn yêu cầu. Chúng tôi không lưu số thẻ ngân hàng hay mã OTP của bạn.</p>
+  <h2>3. Mục đích sử dụng và thời gian lưu trữ</h2>
+  <ul>
+    <li>Xác nhận đơn hàng, đối soát thanh toán, giao skill qua email, hỗ trợ cài đặt, giải quyết khiếu nại và hoàn tiền.</li>
+    <li>Xuất hoá đơn và lưu chứng từ kế toán theo thời hạn pháp luật yêu cầu.</li>
+    <li>Cung cấp cho cơ quan nhà nước có thẩm quyền khi có yêu cầu bằng văn bản hợp pháp.</li>
+  </ul>
+  <p>Chúng tôi không bán, trao đổi hay tiết lộ dữ liệu cá nhân cho bên thứ ba vì mục đích thương mại khi chưa có đồng ý rõ ràng của bạn. Dữ liệu được lưu trong thời gian bạn còn sử dụng dịch vụ cho đến khi bạn yêu cầu hạn chế xử lý, xoá hoặc huỷ. Chứng từ kế toán bắt buộc phải giữ sẽ được tách riêng và chỉ huỷ khi hết thời hạn luật định.</p>
+  <h2>4. Ai được tiếp cận dữ liệu</h2>
+  <p>Chỉ trong phạm vi cần thiết: (1) bộ phận vận hành, hỗ trợ, kế toán của {site.company}; (2) đơn vị cung cấp dịch vụ ngân hàng, đối soát thanh toán và hạ tầng kỹ thuật phục vụ đơn hàng; (3) cơ quan nhà nước có thẩm quyền theo yêu cầu hợp pháp.</p>
+  <h2>5. Đơn vị quản lý dữ liệu</h2>
+  <p>{site.company}, MST {site.taxCode}, trụ sở {site.address}. Điện thoại {site.hotline}. Email <a href={`mailto:${site.email}`}>{site.email}</a>. Người chịu trách nhiệm: {site.representativeName} ({site.representativeTitle}).</p>
+  <h2>6. Quy trình 04 bước hạn chế xử lý, xoá, huỷ dữ liệu cá nhân</h2>
+  <ol>
+    <li><b>Gửi yêu cầu.</b> Gửi email tới <a href={`mailto:${site.email}`}>{site.email}</a> hoặc gọi {site.hotline} ({site.workingHours}) với tiêu đề "Yêu cầu hạn chế xử lý dữ liệu" hoặc "Yêu cầu xoá, huỷ dữ liệu cá nhân".</li>
+    <li><b>Xác thực danh tính trong 24 giờ làm việc.</b> Chúng tôi xác minh chính chủ qua email hoặc số điện thoại đã dùng khi đặt hàng và báo cho bạn các quyền lợi có thể bị ảnh hưởng (ví dụ không còn nhận được bản cập nhật skill).</li>
+    <li><b>Xử lý tối đa 03 ngày làm việc.</b> Chúng tôi khoá hạn chế xử lý hoặc xoá, huỷ dữ liệu khỏi hệ thống vận hành. Chứng từ kế toán bắt buộc được tách riêng theo quy định.</li>
+    <li><b>Thông báo kết quả.</b> Chúng tôi gửi email xác nhận hoàn tất cho bạn.</li>
+  </ol>
+  <h2>7. Khiếu nại về dữ liệu cá nhân</h2>
+  <p>Gửi về {site.email} hoặc {site.hotline}. Chúng tôi phản hồi trong 24 giờ làm việc và giải quyết tối đa trong 03 ngày làm việc. Xem thêm <a href="/co-che-giai-quyet-khieu-nai">cơ chế giải quyết khiếu nại</a>.</p>
+</Policy>

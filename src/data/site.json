@@ -1,11 +1,20 @@
 {
   "name": "skills.vn",
   "url": "https://skills.vn",
-  "company": "",
-  "taxCode": "",
-  "address": "",
+  "company": "CÔNG TY CỔ PHẦN BENTIC VIỆT NAM",
+  "taxCode": "0106788743",
+  "address": "Số 43 Giảng Võ, Phường Ô Chợ Dừa, Thành phố Hà Nội, Việt Nam",
   "email": "info@skills.vn",
   "zalo": "",
-  "hotline": "",
-  "googleVerification": "XEdpTpqubOjeo8-EpfnIE6O4OYSEu3DZHqE1_cSWMpY"
+  "hotline": "1900.2888",
+  "googleVerification": "XEdpTpqubOjeo8-EpfnIE6O4OYSEu3DZHqE1_cSWMpY",
+  "representativeName": "Nguyễn Đức Ngọc",
+  "representativeTitle": "Chủ tịch",
+  "licenseIssueDate": "",
+  "licenseIssuePlace": "",
+  "workingHours": "giờ hành chính, Thứ Hai đến Thứ Sáu",
+  "vatIncluded": true,
+  "policyDate": "18/12/2026",
+  "bctApprovalUrl": "",
+  "bctApprovalType": "notified"
 }

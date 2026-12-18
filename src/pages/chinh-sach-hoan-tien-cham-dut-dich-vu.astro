@@ -1,0 +1,24 @@
+---
+import Policy from '../layouts/Policy.astro';
+import site from '../data/site.json';
+---
+<Policy title="Giao nhận, hoàn tiền, chấm dứt dịch vụ" description="Cách skills.vn giao skill qua email, hoàn tiền trong 7 ngày nếu không cài được, huỷ đơn và các trường hợp chấm dứt dịch vụ." heading="Giao nhận, đổi trả, hoàn tiền và chấm dứt dịch vụ">
+  <h2>1. Giao nhận sản phẩm số</h2>
+  <p>Theo Điều 13-16 Nghị định 248/2026/NĐ-CP: sản phẩm của skills.vn là sản phẩm số, không có giao hàng vật lý. Sau khi xác nhận thanh toán, chúng tôi gửi skill và hướng dẫn cài tới email bạn đã đăng ký, thường trong 30 phút trong giờ hành chính và tối đa 01 ngày làm việc. Nếu chưa nhận được, kiểm tra thư rác rồi liên hệ <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>2. Huỷ đơn</h2>
+  <p>Bạn được huỷ đơn và nhận lại 100% số tiền nếu chúng tôi chưa gửi sản phẩm cho bạn.</p>
+  <h2>3. Hoàn tiền sau khi nhận sản phẩm</h2>
+  <ul>
+    <li>Nếu skill không cài được trên công cụ đã ghi trong mô tả và chúng tôi không khắc phục được trong 07 ngày kể từ ngày thanh toán, chúng tôi hoàn lại toàn bộ số tiền.</li>
+    <li>Nếu bạn nhận sai sản phẩm hoặc tệp bị lỗi, chúng tôi gửi lại đúng sản phẩm; nếu không thực hiện được, chúng tôi hoàn tiền.</li>
+    <li>Tiền được hoàn qua chuyển khoản về tài khoản bạn cung cấp trong 03-07 ngày làm việc kể từ khi hai bên thống nhất.</li>
+  </ul>
+  <h2>4. Các trường hợp chấm dứt dịch vụ</h2>
+  <ul>
+    <li>Gói hết thời hạn mà bạn không gia hạn: bạn giữ bản đã tải, ngừng nhận cập nhật.</li>
+    <li>Bạn vi phạm điều khoản sử dụng (bán lại, chia sẻ công khai, dùng vào việc trái luật): chúng tôi ngừng hỗ trợ và cập nhật.</li>
+    <li>Chúng tôi ngừng một sản phẩm: báo trước tối thiểu 15 ngày trên website hoặc qua email, và hoàn tiền phần chưa sử dụng của gói còn thời hạn.</li>
+  </ul>
+  <h2>5. Dịch vụ gián đoạn</h2>
+  <p>Nếu việc tải hoặc nhận skill bị gián đoạn do lỗi hệ thống của chúng tôi, chúng tôi gửi sản phẩm qua kênh khác và gia hạn thời gian dùng tương ứng. Bảo trì đã báo trước và sự kiện bất khả kháng không thuộc trường hợp này.</p>
+</Policy>
