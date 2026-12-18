@@ -10,6 +10,8 @@ export async function onRequestPost({ request, env }) {
   const product = sellable().get(clean(body.productId, 60));
   if (!product) return json({ error: 'Sản phẩm không tồn tại hoặc chưa mở bán.' }, 400);
 
+  if (body.consent !== true) return json({ error: 'Bạn cần rà soát đơn hàng và tích đồng ý điều khoản trước khi đặt mua.' }, 400);
+
   const name = clean(body.name, 80);
   const email = clean(body.email, 120).toLowerCase();
   const phone = clean(body.phone, 20);

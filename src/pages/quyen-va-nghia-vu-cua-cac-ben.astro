@@ -1,0 +1,21 @@
+---
+import Policy from '../layouts/Policy.astro';
+import site from '../data/site.json';
+---
+<Policy title="Quyền và nghĩa vụ của các bên" description="Quyền, nghĩa vụ của chủ quản skills.vn và người mua; cách phân định trách nhiệm khi có sự cố." heading="Quyền và nghĩa vụ của chủ quản website và người mua">
+  <h2>1. Các bên</h2>
+  <p>Theo Điều 6 Nghị định 248/2026/NĐ-CP và khoản 1 Điều 11 Luật Thương mại điện tử 2025:</p>
+  <ul>
+    <li><b>Chủ quản website (bên bán):</b> {site.company}, MST {site.taxCode}{site.licenseIssueDate && <>, cấp lần đầu ngày {site.licenseIssueDate}{site.licenseIssuePlace && <> tại {site.licenseIssuePlace}</>}</>}; trụ sở {site.address}; người đại diện theo pháp luật: {site.representativeName} ({site.representativeTitle}).</li>
+    <li><b>Người mua:</b> cá nhân từ đủ 18 tuổi hoặc tổ chức hợp pháp truy cập, đặt mua và sử dụng sản phẩm trên skills.vn.</li>
+  </ul>
+  <p>skills.vn là website bán hàng trực tiếp của chủ quản; chúng tôi không cho bên thứ ba mở gian hàng.</p>
+  <h2>2. Quyền và nghĩa vụ của chủ quản</h2>
+  <p><b>Quyền:</b> ban hành và công khai điều kiện giao dịch; yêu cầu thông tin cần thiết để giao hàng, xuất hoá đơn; nhận đúng giá trị đơn hàng đã hiển thị; từ chối hoặc ngừng hỗ trợ khi có gian lận hoặc vi phạm pháp luật.</p>
+  <p><b>Nghĩa vụ:</b> công khai thông tin định danh ở chân trang và đầy đủ chính sách giao dịch; cho bạn rà soát đơn hàng và tích đồng ý điều khoản trước khi thanh toán; giao đúng sản phẩm, đúng hạn; bảo mật dữ liệu cá nhân và xử lý yêu cầu xoá, huỷ, hạn chế trong tối đa 03 ngày làm việc; tiếp nhận, giải quyết khiếu nại đúng thời hạn; hoàn tiền theo cam kết.</p>
+  <h2>3. Quyền và nghĩa vụ của người mua</h2>
+  <p><b>Quyền:</b> được biết rõ nội dung sản phẩm, giá, thuế và chi phí phát sinh; được kiểm tra, sửa hoặc huỷ đơn trước khi thanh toán; nhận đúng sản phẩm, đúng hạn và hoá đơn điện tử khi có yêu cầu; được bảo vệ dữ liệu cá nhân, được đổi trả, hoàn tiền; khiếu nại tới chúng tôi, cơ quan bảo vệ quyền lợi người tiêu dùng, Sở Công Thương Thành phố Hà Nội hoặc Toà án có thẩm quyền.</p>
+  <p><b>Nghĩa vụ:</b> cung cấp thông tin liên hệ chính xác; kiểm tra đơn hàng và tích đồng ý điều khoản trước khi thanh toán; thanh toán đủ; tự bảo mật email nhận hàng; không bán lại, chia sẻ công khai hay dùng sản phẩm vào việc trái pháp luật.</p>
+  <h2>4. Phân định trách nhiệm khi có sự cố</h2>
+  <p>Lỗi từ phía chúng tôi (gửi sai, tệp lỗi, chậm giao) được khắc phục, gửi lại hoặc hoàn tiền theo cam kết. Lỗi do bạn cung cấp sai email hoặc sai nội dung chuyển khoản do bạn tự chịu và chúng tôi hỗ trợ đối soát. Trường hợp bất khả kháng, hai bên phối hợp để giảm thiệt hại.</p>
+</Policy>

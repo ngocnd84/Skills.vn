@@ -1,14 +1,15 @@
 ---
 import site from '../data/site.json';
 import { categories } from '../lib/site.js';
+import { POLICY_LINKS, officialBctUrl } from '../lib/legal.js';
+const bct = officialBctUrl(site.bctApprovalUrl);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div>
       <p style="margin:0 0 6px"><a class="brand" href="/" style="font-size:1.3rem">skills<span>.vn</span></a></p>
-      <p style="margin:0 0 8px">Thư viện Claude Skill và prompt tiếng Việt cho 24 ngành nghề.{site.company && <> Vận hành bởi {site.company}.</>}</p>
-      {site.email && <p style="margin:0"><a href={`mailto:${site.email}`}>{site.email}</a>{site.hotline && <> · Hotline {site.hotline}</>}</p>}
+      <p style="margin:0 0 8px">Thư viện Claude Skill và prompt tiếng Việt cho 24 ngành nghề.</p>
       <p style="margin:12px 0 0">© {year} skills.vn</p>
     </div>
     <div>
@@ -27,8 +28,25 @@ const year = new Date().getFullYear();
         <a href="/pro">Gói Pro</a>
         <a href="/dich-vu">Dịch vụ cài đặt</a>
         <a href="/#gop-skill">Góp skill</a>
-        <a href="/dieu-khoan">Điều khoản</a>
       </nav>
+    </div>
+  </div>
+  <div class="wrap legal" style="display:block;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)">
+    <div class="legal-grid">
+      <div>
+        <h2>{site.company}</h2>
+        <p style="margin:0 0 4px"><b>Mã số doanh nghiệp / MST:</b> {site.taxCode}{site.licenseIssueDate && <> · cấp lần đầu ngày {site.licenseIssueDate}</>}{site.licenseIssuePlace && <> tại {site.licenseIssuePlace}</>}</p>
+        <p style="margin:0 0 4px"><b>Địa chỉ trụ sở:</b> {site.address}</p>
+        <p style="margin:0 0 4px"><b>Người đại diện theo pháp luật:</b> {site.representativeName} ({site.representativeTitle})</p>
+        <p style="margin:0"><b>Hotline:</b> <a href={`tel:${site.hotline.replace(/[^0-9+]/g, '')}`}>{site.hotline}</a> · <b>Email:</b> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <div>
+        <h2>Chính sách và quy định</h2>
+        <nav aria-label="Chính sách và quy định">
+          {POLICY_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+        {bct && <p style="margin:12px 0 0"><a href={bct} target="_blank" rel="noopener noreferrer">{site.bctApprovalType === 'registered' ? 'Đã đăng ký Bộ Công Thương' : 'Đã thông báo Bộ Công Thương'}</a></p>}
+      </div>
     </div>
   </div>
 </footer>

@@ -1,0 +1,33 @@
+---
+import Policy from '../layouts/Policy.astro';
+import site from '../data/site.json';
+---
+<Policy title="Cơ chế giải quyết khiếu nại" description="Kênh tiếp nhận, quy trình 4 bước và thời hạn phản hồi, giải quyết khiếu nại của skills.vn theo từng loại sự cố." heading="Cơ chế tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại">
+  <h2>1. Kênh tiếp nhận</h2>
+  <ul>
+    <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a> (nhận 24/7, phản hồi trong giờ làm việc).</li>
+    <li>Điện thoại: {site.hotline} ({site.workingHours}).</li>
+    <li>Biểu mẫu "Dịch vụ" và "Góp skill" trên website.</li>
+    <li>Trực tiếp tại trụ sở: {site.address}, trong giờ hành chính.</li>
+  </ul>
+  <h2>2. Quy trình 04 bước</h2>
+  <ol>
+    <li>Tiếp nhận và cấp mã theo dõi (dùng mã đơn SKV nếu có).</li>
+    <li>Xác minh thông tin và nhật ký giao dịch, giao hàng.</li>
+    <li>Phản hồi phương án xử lý cho khách hàng.</li>
+    <li>Hoàn tất, hoàn tiền hoặc bồi hoàn nếu có và lưu hồ sơ.</li>
+  </ol>
+  <h2>3. Thời hạn theo từng loại sự cố</h2>
+  <table>
+    <thead><tr><th>Loại sự cố</th><th>Phản hồi ban đầu</th><th>Dự kiến giải quyết</th></tr></thead>
+    <tbody>
+      <tr><td>Không nhận được skill sau khi thanh toán</td><td>Trong 04 giờ làm việc</td><td>01 ngày làm việc</td></tr>
+      <tr><td>Skill không cài được, lỗi sử dụng</td><td>Trong 04 giờ làm việc</td><td>01 - 03 ngày làm việc</td></tr>
+      <tr><td>Thanh toán sai số tiền, trùng đơn, hoá đơn</td><td>Trong 04 giờ làm việc</td><td>01 - 03 ngày làm việc</td></tr>
+      <tr><td>Hoàn tiền, khiếu nại hợp đồng dịch vụ</td><td>Trong 24 giờ làm việc</td><td>03 - 07 ngày làm việc</td></tr>
+      <tr><td>Dữ liệu cá nhân</td><td>Trong 24 giờ làm việc</td><td>Tối đa 03 ngày làm việc</td></tr>
+    </tbody>
+  </table>
+  <h2>4. Giải quyết tranh chấp</h2>
+  <p>Hai bên ưu tiên thương lượng, hoà giải. Nếu không đạt thoả thuận, mỗi bên có quyền đưa vụ việc ra cơ quan bảo vệ quyền lợi người tiêu dùng, Sở Công Thương Thành phố Hà Nội hoặc Toà án nhân dân có thẩm quyền tại Việt Nam.</p>
+</Policy>

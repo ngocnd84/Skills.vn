@@ -1,0 +1,15 @@
+---
+import Policy from '../layouts/Policy.astro';
+import site from '../data/site.json';
+---
+<Policy title="Hỗ trợ trực tuyến" description="Kênh liên hệ chính thức của skills.vn: email, điện thoại, biểu mẫu và thời gian hỗ trợ." heading="Hình thức hỗ trợ trực tuyến">
+  <table>
+    <thead><tr><th>Kênh</th><th>Thông tin</th><th>Thời gian</th></tr></thead>
+    <tbody>
+      <tr><td>Email</td><td><a href={`mailto:${site.email}`}>{site.email}</a></td><td>Nhận 24/7, phản hồi trong 24 giờ làm việc</td></tr>
+      <tr><td>Điện thoại</td><td>{site.hotline}</td><td>{site.workingHours}</td></tr>
+      <tr><td>Biểu mẫu trên website</td><td><a href="/dich-vu">Dịch vụ cài đặt</a>, <a href="/#gop-skill">Góp skill</a></td><td>Nhận 24/7</td></tr>
+    </tbody>
+  </table>
+  <p>Khi liên hệ về đơn hàng, vui lòng nêu mã đơn (dạng SKVxxxxxx) và email đã dùng khi đặt mua để chúng tôi xử lý nhanh hơn. Quyền và nghĩa vụ các bên xem tại <a href="/quyen-va-nghia-vu-cua-cac-ben">đây</a>.</p>
+</Policy>

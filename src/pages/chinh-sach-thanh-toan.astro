@@ -1,0 +1,14 @@
+---
+import Policy from '../layouts/Policy.astro';
+import site from '../data/site.json';
+---
+<Policy title="Chính sách thanh toán" description="Thanh toán đơn hàng skills.vn bằng chuyển khoản, quét mã QR. Cách hệ thống xác nhận tiền và xử lý chuyển sai số tiền.">
+  <h2>1. Phương thức thanh toán</h2>
+  <p>Thực hiện Điều 10 Nghị định 248/2026/NĐ-CP, skills.vn nhận thanh toán bằng <b>chuyển khoản ngân hàng qua mã QR (VietQR)</b> về tài khoản chính thức của {site.company}. Tên ngân hàng, số tài khoản, chủ tài khoản, số tiền và nội dung chuyển khoản (mã đơn dạng SKVxxxxxx) hiển thị trên trang thanh toán của từng đơn hàng. Hãy giữ nguyên nội dung chuyển khoản để hệ thống tự đối soát.</p>
+  <h2>2. Xác nhận thanh toán</h2>
+  <p>Hệ thống tự cập nhật khi nhận được tiền. Sau khi xác nhận, skill và hướng dẫn cài được gửi tới email bạn đăng ký, thường trong 30 phút trong giờ hành chính.</p>
+  <h2>3. Bảo mật giao dịch</h2>
+  <p>Website dùng HTTPS. Chúng tôi không lưu thông tin thẻ ngân hàng, mật khẩu ngân hàng hay mã OTP của bạn.</p>
+  <h2>4. Chuyển thiếu, thừa hoặc trùng đơn</h2>
+  <p>Nếu bạn chuyển thiếu, hệ thống ghi nhận phần đã nhận và bạn chuyển bổ sung với cùng nội dung. Nếu chuyển thừa, chuyển trùng hoặc sai nội dung, hãy liên hệ <a href={`mailto:${site.email}`}>{site.email}</a> hoặc {site.hotline}; chúng tôi đối soát và hoàn trả trong 03-07 ngày làm việc.</p>
+</Policy>

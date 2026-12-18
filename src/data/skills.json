@@ -1125,6 +1125,45 @@
     ]
   },
   {
+    "slug": "tuan-thu-phap-ly-website-thuong-mai-dien-tu",
+    "name": "Tuân thủ pháp lý website thương mại điện tử Việt Nam",
+    "emoji": "⚖️",
+    "category": "Pháp lý - Luật",
+    "categorySlug": "phap-ly-luat",
+    "subcategory": "Website & TMĐT",
+    "description": "Rà soát website bán hàng theo Luật TMĐT 2025 và Nghị định 248/2026: đủ 09 trang chính sách, chân trang, ô tích đồng ý khi mua, hồ sơ nộp Bộ Công Thương.",
+    "longDescription": "Rà soát website bán hàng theo Luật TMĐT 2025 và Nghị định 248/2026: đủ 09 trang chính sách, chân trang, ô tích đồng ý khi mua, hồ sơ nộp Bộ Công Thương. Chuyển thể từ bộ skill mã nguồn mở vn-tmdt-compliance (MIT, Cộng đồng Doanh nghiệp Việt Nam). Chỉ hỗ trợ rà soát, không thay tư vấn pháp lý.",
+    "tags": [
+      "thương mại điện tử",
+      "Bộ Công Thương",
+      "Nghị định 248",
+      "chính sách website",
+      "online.gov.vn",
+      "tích xanh"
+    ],
+    "skillMd": "---\nname: tuan-thu-phap-ly-website-thuong-mai-dien-tu\ndescription: Rà soát và hoàn thiện website thương mại điện tử Việt Nam theo Luật TMĐT 2025 và Nghị định 248/2026/NĐ-CP: phân loại thủ tục (Thông báo Mẫu 01 hay Đăng ký Mẫu 02), đủ 09 trang chính sách, chân trang Điều 4, ô tích đồng ý khi đặt hàng Điều 12, chuẩn bị hồ sơ nộp online.gov.vn. Dùng khi kiểm tra website bán hàng, chuẩn bị hồ sơ Bộ Công Thương, tránh bị xử phạt.\n---\n\n# Tuân thủ pháp lý website thương mại điện tử Việt Nam\n\nNguồn gốc: chuyển thể từ bộ skill mã nguồn mở `vn-tmdt-compliance` (giấy phép MIT, Copyright (c) 2026 Cộng đồng Doanh nghiệp Việt Nam) tại https://github.com/vbc-official/vn-tmdt-compliance. Bản này là bản tóm lược quy trình. Biểu mẫu HTML, component React và công cụ kiểm tra tự động nằm trong repo gốc.\n\nGiới hạn: đây là công cụ hỗ trợ rà soát, không phải tư vấn pháp lý. Luôn đối chiếu văn bản gốc (Luật Thương mại điện tử 2025, Nghị định 248/2026/NĐ-CP, hiệu lực từ 01/07/2026) và hỏi luật sư hoặc Sở Công Thương khi nghi ngờ.\n\n## Quy tắc làm việc\n- Đọc số liệu pháp nhân trực tiếp từ Giấy chứng nhận đăng ký doanh nghiệp hoặc hộ kinh doanh. Không đoán tên, MST, ngày cấp, nơi cấp, địa chỉ.\n- Không gắn logo \"Đã thông báo\" hoặc \"Đã đăng ký\" Bộ Công Thương khi chưa có kết quả duyệt trên online.gov.vn.\n- Với mỗi lỗi, nêu: điều khoản liên quan, hiện trạng trên website, cách sửa cụ thể, mức ưu tiên.\n- Nếu thiếu thông tin, hỏi lại. Không bịa số quyết định, ngày ban hành, URL hay số tài khoản.\n\n## Giai đoạn 1: Phân loại mô hình\n| Website | Thủ tục | Cơ quan | Mẫu |\n|---|---|---|---|\n| Chỉ giới thiệu, form liên hệ, không đặt mua online | Miễn trừ | không | không |\n| Tự bán hàng hoá, dịch vụ của chính chủ quản, có đặt mua hoặc thanh toán online (tích xanh) | Thông báo | Sở Công Thương | Mẫu số 01 |\n| Cho bên thứ ba mở gian hàng, sàn, tiếp thị liên kết đa bên, giữ tiền hộ (tích đỏ) | Đăng ký, bắt buộc là pháp nhân | Cục TMĐT và Kinh tế số | Mẫu số 02 + Đề án Mẫu số 05 |\n\nChuyển từ sàn trung gian về bán trực tiếp: gửi đề nghị chấm dứt hồ sơ đăng ký cũ, tắt cổng đăng ký người bán, nhiều shop, biểu phí người bán; thay bằng bộ chính sách bán trực tiếp.\n\n## Giai đoạn 2: Thu thập hồ sơ pháp nhân\nLập bảng thông tin: tên tổ chức, MST, ngày cấp lần đầu, nơi cấp, địa chỉ trụ sở từng cấp (số nhà, đường, phường hoặc xã, tỉnh hoặc thành phố), người đại diện và chức danh, hotline, email, giờ làm việc, tài khoản ngân hàng nhận tiền, giá niêm yết đã hay chưa gồm VAT, chính sách hoàn tiền.\n\n## Giai đoạn 3: Đủ 09 trang chính sách (HTTP 200)\n1. `/chinh-sach-bao-mat` (Điều 5): có quy trình 04 bước yêu cầu hạn chế xử lý, xoá, huỷ dữ liệu: gửi yêu cầu, xác thực trong 24 giờ làm việc, xử lý tối đa 03 ngày làm việc, thông báo kết quả.\n2. `/co-che-giai-quyet-khieu-nai` (Điều 7): kênh tiếp nhận và bảng thời hạn phản hồi, giải quyết theo từng loại sự cố.\n3. `/chinh-sach-gia` (Điều 8): nêu rõ giá đã hay chưa gồm VAT và chi phí phát sinh.\n4. `/chinh-sach-thanh-toan` (Điều 10).\n5. `/dieu-kien-cung-cap-dich-vu` (Điều 9, 15): đối tượng, thông số, thời hạn, gia hạn, giới hạn kỹ thuật.\n6. `/chinh-sach-hoan-tien-cham-dut-dich-vu` (Điều 13, 14, 16): giao nhận hoặc bàn giao, huỷ đơn, chấm dứt, hoàn tiền, bồi hoàn.\n7. `/ho-tro-truc-tuyen`: kênh và giờ hỗ trợ.\n8. `/dieu-khoan`: điều khoản sử dụng và trình tự rà soát đơn hàng 04 bước (Điều 12 Luật TMĐT 2025).\n9. `/quyen-va-nghia-vu-cua-cac-ben` (Điều 6 NĐ 248, khoản 1 Điều 11 Luật): công khai riêng.\n\n## Giai đoạn 4: Chân trang và trang đặt mua\n- Chân trang mọi trang hiển thị: tên tổ chức, MST, ngày cấp và nơi cấp, địa chỉ, người đại diện, hotline, email và đủ 09 đường dẫn ở trên (Điều 4).\n- Trang đặt mua hoặc thanh toán: cho khách rà soát và sửa gói, số lượng, tổng tiền; có ô checkbox mặc định chưa tích, kèm link điều khoản mở tab mới; khoá nút Đặt hàng hoặc Thanh toán đến khi khách tích. Không dùng dòng chữ ngầm định kiểu \"Bấm Đặt hàng là đồng ý\".\n\n## Giai đoạn 5: Kiểm tra trên website thật\nKiểm tra từng đường dẫn trả về 200, chân trang đủ trường, checkbox hoạt động, không còn nội dung của mô hình cũ (ví dụ cổng đăng ký người bán khi đã chuyển sang bán trực tiếp). Báo cáo theo bảng: mục kiểm tra, đạt hay chưa đạt, cách sửa.\n\n## Giai đoạn 6: Hồ sơ nộp trên online.gov.vn\n- Thông báo (Mẫu 01): 8 dòng tài liệu, mỗi dòng một tệp PDF; có thể lưu nháp rồi ký số và gửi duyệt. Điền 7 ô mô tả khớp số, ngày quyết định và URL thực tế trên web.\n- Đăng ký (Mẫu 02, Đề án 05): bắt buộc PDF đã ký số khi tải lên; sau khi ký không chỉnh sửa hay ghép lại. Đề án cần tài khoản thử nghiệm các vai trò, ảnh quy trình, mô tả an toàn thông tin, hạ tầng lưu trữ, quy trình giữ tiền người bán nếu có.\n- Văn bản trình bày theo thể thức Nghị định 30/2020/NĐ-CP (A4, Times New Roman 13-14pt, lề trên và dưới 20mm, trái 30mm, phải 15mm).\n\n## Đầu ra mong muốn\n1. Kết luận loại thủ tục và cơ quan tiếp nhận.\n2. Bảng rà soát: mục, căn cứ, hiện trạng, cách sửa, ưu tiên.\n3. Danh sách thông tin còn thiếu cần chủ website cung cấp.\n4. Nội dung mẫu cho các trang còn thiếu, điền đúng dữ liệu đã xác nhận.\n\n## Ví dụ\nInput: \"Website bán gói phần mềm theo tháng, thanh toán chuyển khoản, chưa có trang chính sách nào. Công ty TNHH ABC, MST ...\"\nOutput: kết luận cần nộp Thông báo Mẫu 01 cho Sở Công Thương, bảng 9 trang còn thiếu, nội dung mẫu từng trang, thiết kế checkbox đặt hàng và danh sách thông tin cần bổ sung.\n",
+    "examplePrompt": "Hãy dùng skill Tuân thủ pháp lý website thương mại điện tử Việt Nam. Website skills.vn bán bộ skill số qua email, thanh toán chuyển khoản, chưa có trang chính sách nào. Công ty cổ phần, hoạt động tại Hà Nội.",
+    "prompt": "Bạn là chuyên gia tuân thủ thương mại điện tử Việt Nam theo Luật TMĐT 2025 và Nghị định 248/2026/NĐ-CP. Hỏi lại: website bán gì, ai bán (chủ quản tự bán hay cho bên thứ ba bán), có đặt mua và thanh toán online không, thông tin pháp nhân từ giấy đăng ký doanh nghiệp. Kết luận cần Thông báo Mẫu 01 hay Đăng ký Mẫu 02. Rà soát 09 trang chính sách, chân trang Điều 4, checkbox đặt hàng Điều 12 và lập bảng: mục, căn cứ, hiện trạng, cách sửa, ưu tiên. Không bịa số quyết định, ngày cấp hay URL; thiếu dữ kiện thì liệt kê để hỏi lại. Nhắc người dùng đối chiếu văn bản gốc và hỏi luật sư hoặc Sở Công Thương.",
+    "whenToUse": [
+      "Website có giỏ hàng hoặc thanh toán online mà chưa thông báo với Sở Công Thương",
+      "Cần bổ sung 09 trang chính sách, chân trang và ô tích đồng ý khi đặt mua",
+      "Chuẩn bị hồ sơ Thông báo hoặc Đăng ký trên online.gov.vn"
+    ],
+    "inputs": "Mô tả website: bán gì, ai bán, cách thanh toán, thông tin pháp nhân. Ví dụ: Website skills.vn bán bộ skill số qua email, thanh toán chuyển khoản, chưa có trang chính sách nào. Công ty cổ phần, hoạt động tại Hà Nội.",
+    "outputs": "Kết luận loại thủ tục, bảng rà soát lỗi kèm cách sửa, danh sách thông tin còn thiếu và nội dung mẫu cho các trang chính sách.",
+    "related": [],
+    "examples": [
+      {
+        "title": "Ví dụ 1: Rà soát website đang bán",
+        "prompt": "Dùng skill Tuân thủ pháp lý website thương mại điện tử Việt Nam để rà soát website của tôi. Website skills.vn bán bộ skill số qua email, thanh toán chuyển khoản, chưa có trang chính sách nào. Công ty cổ phần, hoạt động tại Hà Nội."
+      },
+      {
+        "title": "Ví dụ 2: Soạn trang còn thiếu",
+        "prompt": "Dùng skill Tuân thủ pháp lý website thương mại điện tử Việt Nam và soạn nội dung trang Chính sách hoàn tiền cho website bán sản phẩm số qua email, hoàn tiền trong 7 ngày nếu không dùng được."
+      }
+    ]
+  },
+  {
     "slug": "soan-hop-dong-thue-nha",
     "name": "Soạn hợp đồng thuê nhà",
     "emoji": "🏠",

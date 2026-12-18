@@ -1,12 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import { POLICY_LINKS } from '../lib/legal.js';
 ---
-<Base title="Điều khoản sử dụng và chính sách hoàn tiền" description="Điều khoản dùng thư viện skill miễn phí, gói Pro, chính sách hoàn tiền trong 7 ngày và cách skills.vn xử lý dữ liệu cá nhân của bạn.">
+<Base title="Điều khoản sử dụng" description="Điều khoản dùng thư viện skill miễn phí, gói Pro, trình tự đặt mua và rà soát đơn hàng, hoàn tiền trong 7 ngày.">
   <div class="wrap prose">
     <div class="measure">
       <h1 style="font-size:clamp(1.9rem,4vw,2.6rem)">Điều khoản sử dụng</h1>
-      <p class="muted">Áp dụng cho skills.vn{site.company && <>, vận hành bởi {site.company}</>}.</p>
+      <p class="muted">Áp dụng cho skills.vn do {site.company} (MST {site.taxCode}) quản lý và vận hành. Có hiệu lực từ ngày {site.policyDate}.</p>
+      <h2>Phạm vi</h2>
+      <p>Điều khoản này điều chỉnh việc xem thư viện, đăng ký, đặt mua và sử dụng sản phẩm trên skills.vn, theo Luật Thương mại điện tử 2025 và Nghị định 248/2026/NĐ-CP.</p>
+      <h2>Trình tự đặt mua và rà soát đơn hàng</h2>
+      <ol>
+        <li>Bạn chọn bộ skill hoặc gói, xem nội dung, thời hạn và giá niêm yết trên trang sản phẩm.</li>
+        <li>Tại màn hình đặt mua, hệ thống hiển thị tên sản phẩm và tổng tiền để bạn rà soát; bạn có thể đóng cửa sổ, quay lại và chọn lại bất cứ lúc nào.</li>
+        <li>Bạn tự tích ô đồng ý với điều khoản (mặc định chưa tích). Nút tạo đơn chỉ mở sau khi bạn tích.</li>
+        <li>Bạn chuyển khoản theo mã QR; sau khi nhận tiền, chúng tôi gửi sản phẩm qua email và xuất hoá đơn điện tử nếu bạn yêu cầu.</li>
+      </ol>
       <h2>Thư viện miễn phí</h2>
       <p>Skill và prompt mẫu trong thư viện do skills.vn biên soạn hoặc do cộng đồng gửi tới, được phép dùng miễn phí cho công việc của bạn, kể cả mục đích thương mại. Không đăng lại nguyên bộ thư viện ở nơi khác khi chưa có đồng ý của chúng tôi.</p>
       <p>Kết quả AI tạo ra từ skill chỉ là bản nháp. Với nội dung y tế, pháp lý, thuế và tài chính, hãy kiểm tra lại với chuyên gia trước khi dùng. Bạn chịu trách nhiệm với cách dùng kết quả đó.</p>
@@ -16,7 +26,10 @@ import site from '../data/site.json';
       <h2>Hoàn tiền</h2>
       <p>Nếu skill không cài được trên công cụ đã ghi trong mô tả và chúng tôi không hỗ trợ khắc phục được trong 7 ngày kể từ ngày thanh toán, chúng tôi hoàn lại toàn bộ số tiền.</p>
       <h2>Dữ liệu cá nhân</h2>
-      <p>Chúng tôi chỉ lưu họ tên, email, số điện thoại và thông tin đơn hàng để giao sản phẩm và hỗ trợ bạn, không bán hay chia sẻ cho bên thứ ba. Bạn có thể yêu cầu xoá dữ liệu bất cứ lúc nào{site.email ? <> qua <a href={`mailto:${site.email}`}>{site.email}</a></> : ''}.</p>
+      <p>Chúng tôi chỉ lưu họ tên, email, số điện thoại và thông tin đơn hàng để giao sản phẩm và hỗ trợ bạn, không bán hay chia sẻ cho bên thứ ba. Xem <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a> để biết quy trình yêu cầu xoá, huỷ, hạn chế xử lý dữ liệu.</p>
+      <h2>Các quy định liên quan</h2>
+      <p>Những quy định sau là bộ phận không tách rời của Điều khoản này:</p>
+      <ul>{POLICY_LINKS.filter((l) => l.href !== '/dieu-khoan').map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </div>
   </div>
 </Base>
