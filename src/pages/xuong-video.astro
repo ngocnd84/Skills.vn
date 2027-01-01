@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import OrderDialog from '../components/OrderDialog.astro';
+import products from '../data/products.json';
+import site from '../data/site.json';
+import { vnd, breadcrumb } from '../lib/site.js';
+const p = products.packs.find((x) => x.id === 'bo-xuong-video');
+const open = site.orderingOpen && p.status === 'dang-ban';
+const cta = open ? `Mua bộ này, ${vnd(p.price)}` : 'Báo tôi khi mở bán';
+const faq = [
+  ['Tôi không biết dựng video, có dùng được không?', 'Được. Bạn gửi ảnh, giá và nói muốn gì bằng tiếng Việt. Claude viết kịch bản, cho xem trước từng cảnh rồi xuất video. Bạn cần cài skill một lần, có hướng dẫn kèm theo.'],
+  ['Cần trả thêm phí gì không?', 'Bộ skill trả một lần. Bạn cần tài khoản Claude có chạy mã. Video dựng từ ảnh và chữ của bạn nên không tốn phí tạo video AI theo lượt.'],
+  ['Máy tôi cần gì?', 'Dùng trong app Claude, hoặc Claude Code trên máy có Python 3.9 trở lên. Thiếu thư viện nào, bạn nhờ Claude cài.'],
+  ['Có giọng đọc và nhạc không?', 'Không có sẵn. Bạn nhận lời đọc kèm mốc giờ để tự thu hoặc dùng công cụ đọc, rồi đưa file vào để ghép. Nhạc thì bạn chọn bài mình có quyền dùng.'],
+  ['Có làm video người nói hoặc nhân bản khuôn mặt không?', 'Không. Bộ này làm video sản phẩm từ ảnh, chữ, giá và số liệu. Cần người ảo biết nói thì bộ này không hợp.'],
+  ['Không cài được thì sao?', 'Trong 7 ngày, nếu skill không cài được trên công cụ đã ghi và chúng tôi không xử lý được, bạn được hoàn tiền.'],
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const order = { 'data-order': p.id, 'data-name': p.name, 'data-price': vnd(p.price), 'data-mode': open ? undefined : 'waitlist' };
+---
+<Base title="Làm video bán hàng từ ảnh sản phẩm bằng Claude" description="Gửi ảnh sản phẩm và giá, nhận video MP4 có chữ tiếng Việt để đăng TikTok, Reels, Facebook. Xem video mẫu do chính bộ skill dựng." jsonLd={[faqLd, breadcrumb([['Trang chủ', '/'], ['Gói Pro', '/pro'], [p.name, '/xuong-video']])]}>
+  <section class="wrap xv-hero">
+    <div>
+      <h1>Gửi ảnh sản phẩm.<br />Nhận video bán hàng.</h1>
+      <p class="lead">Claude viết kịch bản, dựng cảnh, chèn giá và phụ đề tiếng Việt, rồi trả file MP4 để bạn đăng TikTok, Reels, Facebook.</p>
+      <p class="xv-price">{vnd(p.price)} <span>trả một lần</span></p>
+      <button class="btn btn-primary xv-cta" id="xv-main" {...order}>{cta}</button>
+      {!open && <p class="muted xv-note">Chưa nhận đơn. Để lại email, chưa phải trả tiền.</p>}
+    </div>
+    <figure>
+      <video src="/mau/video-ban-hang.mp4" poster="/mau/video-ban-hang.jpg" controls muted playsinline preload="none" width="540" height="960" aria-label="Video mẫu bình giữ nhiệt, 29 giây, không có tiếng"></video>
+      <figcaption>Dựng hoàn toàn bằng bộ skill này. Bình Mây là sản phẩm giả định, số liệu để minh họa.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>Một ảnh vào, đủ thứ để đăng</h2>
+      <div class="xv-io">
+        <figure><img src="/mau/anh-goc.jpg" alt="Ảnh gốc: ba bình giữ nhiệt ba màu" width="540" height="720" loading="lazy" /><figcaption>Bạn gửi ảnh và giá</figcaption></figure>
+        <figure><video src="/mau/video-bo-3-binh.mp4" poster="/mau/video-bo-3-binh.jpg" controls muted playsinline preload="none" width="540" height="960" aria-label="Video mẫu bộ ba bình, 12 giây, không có tiếng"></video><figcaption>Video dọc, vuông hoặc ngang</figcaption></figure>
+        <figure><img src="/mau/anh-quang-cao.jpg" alt="Ảnh quảng cáo có tiêu đề và giá 219.000đ" width="540" height="675" loading="lazy" /><figcaption>Ảnh quảng cáo đủ bốn cỡ</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Bạn nhận được bốn skill</h2>
+    <dl class="xv-list">
+      <div><dt>Xưởng video</dt><dd>Dựng MP4 từ ảnh, giá, so sánh và hỏi đáp. Có bảng 20 sản phẩm thì ra 20 video.</dd></div>
+      <div><dt>Kịch bản video ngắn</dt><dd>Mười hai kiểu câu mở đầu, lời đọc và hình cho từng giây.</dd></div>
+      <div><dt>Phụ đề karaoke</dt><dd>Chữ đổi màu theo lời nói, đặt ở chỗ nút TikTok không che.</dd></div>
+      <div><dt>Ảnh quảng cáo</dt><dd>Một ảnh ra cỡ sàn, Facebook, story và ngang, có tiêu đề và giá.</dd></div>
+    </dl>
+    <p class="muted">Kèm hướng dẫn cài tiếng Việt, kịch bản mẫu và bảng mẫu để làm hàng loạt.</p>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap xv-two">
+      <div><h2>Nên mua khi</h2><ul><li>Bạn có ảnh sản phẩm nhưng không có người dựng video.</li><li>Shop nhiều mẫu, cần video cho từng mẫu.</li><li>Bạn hay đổi giá, đổi ưu đãi và phải làm lại clip.</li></ul></div>
+      <div><h2>Đừng mua khi</h2><ul><li>Bạn cần người ảo nói chuyện hoặc cảnh quay như phim.</li><li>Bạn muốn cắt ghép video quay sẵn.</li><li>Bạn không dùng Claude và không định dùng.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Hỏi trước khi mua</h2>
+    <div class="measure xv-faq">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    <div class="xv-end">
+      <p class="xv-price">{vnd(p.price)} <span>trả một lần</span></p>
+      <button class="btn btn-primary xv-cta" {...order}>{cta}</button>
+      <p class="muted xv-note">{site.company}, MST {site.taxCode}. Hỏi trước khi mua: <a href={`tel:${site.hotline.replace(/[^0-9+]/g, '')}`}>{site.hotline}</a>. Xem <a href="/chinh-sach-hoan-tien-cham-dut-dich-vu">điều kiện hoàn tiền</a>.</p>
+    </div>
+  </section>
+  <div class="xv-bar" id="xv-bar" hidden><b>{vnd(p.price)}</b><button class="btn btn-primary" {...order}>{open ? 'Mua bộ này' : 'Báo tôi khi mở bán'}</button></div>
+  <OrderDialog />
+</Base>
+<script>
+  // Thanh mua chỉ hiện khi nút chính đã trôi khỏi màn hình điện thoại.
+  const bar = document.getElementById('xv-bar');
+  new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe(document.getElementById('xv-main'));
+</script>
+<style>
+  .xv-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; padding-top: 48px; padding-bottom: 56px; }
+  .xv-hero h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
+  figure { margin: 0; }
+  figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+  video, .xv-io img { width: 100%; height: auto; border-radius: var(--radius-m); background: var(--surface-2); display: block; }
+  .xv-hero figure { max-width: 340px; justify-self: center; }
+  .xv-price { font-size: 1.9rem; font-weight: 800; margin: 20px 0 14px; letter-spacing: -0.02em; }
+  .xv-price span { font-size: 1rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .xv-cta { font-size: 1.05rem; padding: 15px 26px; }
+  .xv-note { margin: 12px 0 0; font-size: 0.93rem; }
+  .xv-io { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 28px; align-items: start; }
+  .xv-list { margin: 0 0 20px; }
+  .xv-list div { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .xv-list dt { font-weight: 700; }
+  .xv-list dd { margin: 0; max-width: 60ch; }
+  .xv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .xv-two ul { padding-left: 20px; margin: 0; }
+  .xv-two li { margin-bottom: 10px; }
+  .xv-faq details { border-top: 1px solid var(--line); }
+  .xv-faq summary { padding: 16px 0; font-weight: 700; cursor: pointer; }
+  .xv-end { margin-top: 40px; }
+  .xv-bar { display: none; }
+  @media (max-width: 760px) {
+    .xv-hero { grid-template-columns: 1fr; gap: 32px; padding-top: 28px; }
+    .xv-hero figure { max-width: 270px; }
+    .xv-io { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .xv-io figure:last-child { grid-column: 1 / -1; }
+    .xv-list div { grid-template-columns: 1fr; gap: 4px; }
+    .xv-two { grid-template-columns: 1fr; gap: 28px; }
+    .xv-cta { width: 100%; }
+    .xv-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; inset: auto 0 0; z-index: 15; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+  }
+</style>
