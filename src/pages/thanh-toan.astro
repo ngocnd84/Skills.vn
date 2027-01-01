@@ -31,7 +31,7 @@ import Base from '../layouts/Base.astro';
     let timer;
     async function load(first) {
       try {
-        const res = await fetch(`/api/orders/${encodeURIComponent(code || '')}`);
+        const res = await fetch(`${document.documentElement.dataset.api || ''}/api/orders/${encodeURIComponent(code || '')}`);
         if (!res.ok) throw new Error();
         const o = await res.json();
         if (first) {

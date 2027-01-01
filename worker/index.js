@@ -3,6 +3,7 @@ import * as orders from '../functions/api/orders/index.js';
 import * as orderByCode from '../functions/api/orders/[code].js';
 import * as sepay from '../functions/api/sepay.js';
 import * as leads from '../functions/api/leads.js';
+import site from '../src/data/site.json';
 
 const routes = [
   { pattern: /^\/api\/orders\/?$/, mod: orders },
@@ -17,6 +18,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    // Khi đã có apiBase, dữ liệu khách chỉ gửi về máy chủ trong nước; Worker không nhận nữa.
+    if (site.apiBase) return Response.json({ error: 'Trang đã cập nhật. Bạn tải lại trang rồi thử lại.' }, { status: 410 });
 
     for (const r of routes) {
       const m = url.pathname.match(r.pattern);

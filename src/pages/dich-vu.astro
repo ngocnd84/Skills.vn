@@ -67,7 +67,7 @@ const serviceLd = products.services.map((x) => ({ '@context': 'https://schema.or
       const btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
       try {
-        const res = await fetch('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        const res = await fetch((document.documentElement.dataset.api || '') + '/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
         const out = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(out.error || 'Chưa gửi được. Thử lại sau ít phút.');
         msg.textContent = 'Đã nhận yêu cầu. Chúng tôi sẽ gọi lại trong giờ làm việc.';

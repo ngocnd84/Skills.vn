@@ -73,7 +73,7 @@
     }
     submit.disabled = true;
     try {
-      const url = data.mode === 'buy' ? '/api/orders' : '/api/leads';
+      const url = (document.documentElement.dataset.api || '') + (data.mode === 'buy' ? '/api/orders' : '/api/leads');
       const body = data.mode === 'buy' ? data : { ...data, type: 'cho-ra-mat', need: data.productId };
       const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       const out = await res.json().catch(() => ({}));

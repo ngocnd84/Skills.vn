@@ -23,7 +23,7 @@ const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, 
 const canonical = new URL(cleanPath, Astro.site).href;
 ---
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-api={site.apiBase || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -29,7 +29,7 @@ import { categories } from '../lib/site.js';
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     try {
-      const res = await fetch('/api/leads', {
+      const res = await fetch((document.documentElement.dataset.api || '') + '/api/leads', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ type: 'gop-skill', name: d.name, email: d.email, company: d.category, need: `${d.skill}\n\n${d.desc}\n\n${d.content}` }),
