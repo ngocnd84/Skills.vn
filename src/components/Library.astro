@@ -1,7 +1,11 @@
 ---
 import SkillCard from './SkillCard.astro';
-import { skills, categories, fold } from '../lib/site.js';
+import { skills, categories } from '../lib/site.js';
+// Trang chỉ chứa sẵn PAGE skill đầu. Phần còn lại vẽ từ /data/thu-vien.json để trang luôn nhẹ dù thư viện lớn lên.
 const PAGE = 24;
+const first = skills.slice(0, PAGE);
+const cats = categories.map((c) => ({ slug: c.slug, name: c.name, emoji: c.emoji }));
+const total = skills.length;
 ---
 <div id="library">
   <form class="search" role="search" action="/thu-vien" onsubmit="return false" style="margin-top:20px">
@@ -21,16 +25,16 @@ const PAGE = 24;
       <button type="button" class="chip" role="tab" data-tab="prompts" aria-pressed="false" aria-selected="false">Prompts</button>
       <button type="button" class="chip" data-favonly aria-pressed="false">♥ Đã lưu</button>
     </div>
-    <p class="result-meta" id="lib-count" aria-live="polite" style="margin:0"></p>
+    <p class="result-meta" id="lib-count" aria-live="polite" style="margin:0">{total} skill</p>
   </div>
 
   <ul class="grid" id="lib-skills">
-    {skills.map((s) => <SkillCard skill={s} heading="h2" />)}
+    {first.map((s) => <SkillCard skill={s} heading="h2" />)}
   </ul>
 
   <ul class="grid" id="lib-prompts" hidden>
-    {skills.map((s) => (
-      <li class="card prompt-card" data-search={fold([s.name, s.category, s.subcategory, s.prompt, ...s.tags].join(' '))} data-cat={s.categorySlug} data-slug={s.slug}>
+    {first.map((s) => (
+      <li class="card prompt-card" data-cat={s.categorySlug} data-slug={s.slug}>
         <div class="card-head">
           <span class="emoji" aria-hidden="true">{s.emoji}</span>
           <div>
@@ -48,17 +52,17 @@ const PAGE = 24;
   </ul>
 
   <p class="empty" id="lib-empty" hidden>Chưa có skill khớp. Thử từ khoá khác, hoặc <a href="#gop-skill">gửi yêu cầu skill</a> cho chúng tôi.</p>
+  <p class="empty" id="lib-error" hidden>Không tải được danh sách skill. <button class="btn btn-ghost btn-sm" type="button" id="lib-retry">Thử lại</button> hoặc xem <a href="/nganh">skill theo ngành</a>.</p>
+  <noscript><p class="empty">Xem đủ danh sách tại trang <a href="/nganh">skill theo ngành</a>.</p></noscript>
   <p style="text-align:center;margin-top:24px"><button class="btn btn-ghost" id="lib-more" type="button">Xem thêm</button></p>
 </div>
 
-<script define:vars={{ PAGE }}>
+<script define:vars={{ PAGE, cats, total }}>
   const fold = (s) => s.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const q = document.getElementById('lib-q');
-  const lists = { skills: document.getElementById('lib-skills'), prompts: document.getElementById('lib-prompts') };
-  const count = document.getElementById('lib-count');
-  const empty = document.getElementById('lib-empty');
-  const more = document.getElementById('lib-more');
-  const catBtns = [...document.querySelectorAll('#library [data-cat]')].filter((b) => b.tagName === 'BUTTON');
+  const $ = (id) => document.getElementById(id);
+  const q = $('lib-q'), count = $('lib-count'), empty = $('lib-empty'), more = $('lib-more'), error = $('lib-error');
+  const lists = { skills: $('lib-skills'), prompts: $('lib-prompts') };
+  const catBtns = [...document.querySelectorAll('#library button[data-cat]')];
   const tabBtns = [...document.querySelectorAll('#library [data-tab]')];
   const favBtn = document.querySelector('#library [data-favonly]');
   const params = new URLSearchParams(location.search);
@@ -66,39 +70,110 @@ const PAGE = 24;
   q.value = state.q;
   const readFav = () => { try { return JSON.parse(localStorage.getItem('skillsvn:fav') || '[]'); } catch { return []; } };
 
-  function render() {
-    const words = fold(state.q).split(/\s+/).filter(Boolean);
-    const fav = readFav();
-    Object.entries(lists).forEach(([k, ul]) => (ul.hidden = k !== state.tab));
-    const items = [...lists[state.tab].children];
-    let shown = 0, matched = 0;
-    for (const li of items) {
-      const ok = (!state.cat || li.dataset.cat === state.cat)
-        && (!state.fav || fav.includes(li.dataset.slug))
-        && words.every((w) => li.dataset.search.includes(w));
-      if (ok) matched++;
-      const visible = ok && shown < state.limit;
-      if (visible) shown++;
-      li.hidden = !visible;
+  // Thẻ mới nhân bản từ thẻ dựng sẵn, nên giao diện luôn khớp với SkillCard.astro.
+  const tpl = { skills: lists.skills.children[0].cloneNode(true), prompts: lists.prompts.children[0].cloneNode(true) };
+
+  let index = null, loading = null;
+  const loadIndex = () => loading ||= fetch('/data/thu-vien.json')
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((rows) => {
+      index = rows.map(([slug, name, c, sub, desc, tags]) => ({
+        slug, name, cat: cats[c], sub, desc, tags,
+        title: fold(name), hay: fold([name, desc, cats[c].name, sub, ...tags].join(' ')),
+      }));
+    })
+    .catch((e) => { loading = null; throw e; });
+
+  const prompts = {};
+  const loadPrompts = (cat) => prompts[cat] ||= fetch(`/data/prompts/${cat}.json`)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(() => { delete prompts[cat]; return null; });
+
+  function card(s, fav) {
+    const li = tpl[state.tab].cloneNode(true);
+    const isPrompt = state.tab === 'prompts';
+    li.hidden = false;
+    li.dataset.cat = s.cat.slug;
+    li.dataset.slug = s.slug;
+    li.querySelector('.emoji').textContent = s.cat.emoji;
+    const a = li.querySelector('h2 a');
+    a.textContent = (isPrompt ? 'Prompt: ' : '') + s.name;
+    a.href = `/skill/${s.slug}${isPrompt ? '#prompt' : ''}`;
+    li.querySelector('.card-sub').textContent = isPrompt ? s.cat.name : `${s.cat.name} · ${s.sub}`;
+    if (isPrompt) li.querySelector('pre').textContent = 'Đang tải prompt...';
+    else {
+      li.querySelector('.desc').textContent = s.desc;
+      li.querySelector('.tags').replaceChildren(...s.tags.slice(0, 3).map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+      li.querySelector('.card-actions a').href = `/skill/${s.slug}#skill-md`;
     }
-    count.textContent = `${matched} ${state.tab === 'skills' ? 'skill' : 'prompt'}`;
-    empty.hidden = matched > 0;
-    more.hidden = matched <= state.limit;
+    const heart = li.querySelector('[data-fav]');
+    const on = fav.includes(s.slug);
+    heart.dataset.fav = s.slug;
+    heart.setAttribute('aria-pressed', String(on));
+    heart.setAttribute('aria-label', `Lưu ${s.name} vào yêu thích`);
+    heart.textContent = on ? '♥' : '♡';
+    // Nút chép chỉ bật khi đã có prompt: Safari chặn chép nếu phải chờ tải sau khi bấm.
+    const copy = li.querySelector('[data-copy]');
+    copy.disabled = true;
+    loadPrompts(s.cat.slug).then((map) => {
+      const text = map?.[s.slug];
+      if (!text) { if (isPrompt) li.querySelector('pre').textContent = 'Chưa tải được prompt. Mở trang skill để xem.'; return; }
+      copy.dataset.copy = text;
+      copy.disabled = false;
+      if (isPrompt) li.querySelector('pre').textContent = text;
+    });
+    return li;
+  }
+
+  function paintControls() {
+    Object.entries(lists).forEach(([k, ul]) => (ul.hidden = k !== state.tab));
     catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
     tabBtns.forEach((b) => { const on = b.dataset.tab === state.tab; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-selected', String(on)); });
     favBtn.setAttribute('aria-pressed', String(state.fav));
   }
+
+  async function render(append = false) {
+    paintControls();
+    if (!index) {
+      count.textContent = 'Đang tải...';
+      try { await loadIndex(); } catch { count.textContent = ''; error.hidden = false; return; }
+    }
+    error.hidden = true;
+    const words = fold(state.q).split(/\s+/).filter(Boolean);
+    const fav = readFav();
+    const found = index.filter((s) => (!state.cat || s.cat.slug === state.cat)
+      && (!state.fav || fav.includes(s.slug))
+      && words.every((w) => s.hay.includes(w)));
+    // Skill có từ khoá ngay trong tên lên trước.
+    if (words.length) {
+      const rank = (s) => (words.every((w) => s.title.includes(w)) ? 0 : 1);
+      found.sort((a, b) => rank(a) - rank(b));
+    }
+    const ul = lists[state.tab];
+    const from = append ? ul.children.length : 0;
+    const cards = found.slice(from, state.limit).map((s) => card(s, fav));
+    if (append) ul.append(...cards); else ul.replaceChildren(...cards);
+    count.textContent = `${found.length} ${state.tab === 'skills' ? 'skill' : 'prompt'}`;
+    empty.hidden = found.length > 0;
+    more.hidden = found.length <= state.limit;
+  }
+
   function syncUrl() {
     const p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
     if (state.cat) p.set('nganh', state.cat);
     history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
   }
-  q.addEventListener('input', () => { state.q = q.value; state.limit = PAGE; render(); syncUrl(); });
-  catBtns.forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; state.limit = PAGE; render(); syncUrl(); }));
-  tabBtns.forEach((b) => b.addEventListener('click', () => { state.tab = b.dataset.tab; state.limit = PAGE; render(); }));
-  favBtn.addEventListener('click', () => { state.fav = !state.fav; render(); });
-  more.addEventListener('click', () => { state.limit += PAGE; render(); });
+  const reset = () => { state.limit = PAGE; render(); };
+  let typing;
+  q.addEventListener('focus', () => loadIndex().catch(() => {}), { once: true });
+  q.addEventListener('input', () => { state.q = q.value; clearTimeout(typing); typing = setTimeout(() => { reset(); syncUrl(); }, 120); });
+  catBtns.forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; reset(); syncUrl(); }));
+  tabBtns.forEach((b) => b.addEventListener('click', () => { state.tab = b.dataset.tab; reset(); }));
+  favBtn.addEventListener('click', () => { state.fav = !state.fav; reset(); });
+  more.addEventListener('click', () => { state.limit += PAGE; render(true); });
+  $('lib-retry').addEventListener('click', () => render());
   document.addEventListener('fav-change', () => state.fav && render());
-  render();
+  more.hidden = total <= PAGE;
+  if (state.q || state.cat) render();
 </script>

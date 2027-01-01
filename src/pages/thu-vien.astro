@@ -7,7 +7,7 @@ import { skills, counts, breadcrumb, itemListLd } from '../lib/site.js';
 <Base
   title={`Thư viện ${counts.skills} Claude Skill & prompt tiếng Việt`}
   description={`Tìm trong ${counts.skills} Claude Skill và ${counts.prompts} prompt mẫu tiếng Việt, lọc theo ${counts.categories} ngành. Chép prompt hoặc tải SKILL.md miễn phí, lưu skill yêu thích.`}
-  jsonLd={[breadcrumb([['Trang chủ', '/'], ['Thư viện', '/thu-vien']]), itemListLd(skills, 'Thư viện Claude Skill tiếng Việt')]}
+  jsonLd={[breadcrumb([['Trang chủ', '/'], ['Thư viện', '/thu-vien']]), itemListLd(skills.slice(0, 24), 'Thư viện Claude Skill tiếng Việt')]}
 >
   <section class="wrap" style="padding-top:36px">
     <h1 style="font-size:clamp(1.9rem,4.5vw,3rem)">Thư viện Claude Skill & prompt tiếng Việt</h1>
