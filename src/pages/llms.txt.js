@@ -1,6 +1,7 @@
 // /llms.txt: bản tóm tắt dạng Markdown cho các công cụ AI (ChatGPT, Claude, Perplexity) đọc nhanh nội dung site.
 import { skills, categories, bots, teams, books, skillsIn, counts } from '../lib/site.js';
 import products from '../data/products.json';
+import site from '../data/site.json';
 
 const U = 'https://skills.vn';
 export function GET() {
@@ -34,7 +35,7 @@ export function GET() {
     ...books.map((b) => `- [Chương ${b.number}: ${b.title}](${U}/sach/${b.slug}): ${b.desc}`),
     '',
     '## Gói Pro',
-    ...products.packs.map((p) => `- ${p.name}: ${new Intl.NumberFormat('vi-VN').format(p.price)}đ (${p.status === 'dang-ban' ? 'đang bán' : 'sắp ra mắt'}). ${p.summary}`),
+    ...products.packs.map((p) => `- ${p.name}: ${new Intl.NumberFormat('vi-VN').format(p.price)}đ (${p.status !== 'dang-ban' ? 'sắp ra mắt' : site.orderingOpen ? 'đang bán' : 'sắp mở bán'}). ${p.summary}`),
     ...products.plans.map((p) => `- ${p.name}: ${new Intl.NumberFormat('vi-VN').format(p.price)}đ cho ${p.period}.`),
     '',
   ];
