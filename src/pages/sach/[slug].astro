@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { books, breadcrumb, SITE, PUBLISHED } from '../../lib/site.js';
+import { books, breadcrumb, clip, SITE, PUBLISHED } from '../../lib/site.js';
 export function getStaticPaths() {
   return books.map((b, i) => ({ params: { slug: b.slug }, props: { b, prev: books[i - 1], next: books[i + 1] } }));
 }
@@ -20,7 +20,7 @@ const ld = {
 ---
 <Base
   title={`Chương ${b.number}: ${b.title}`}
-  description={`${b.desc} Chương ${b.number} sách prompting tiếng Việt miễn phí.`.slice(0, 160)}
+  description={clip(`${b.desc} Chương ${b.number} sách prompting tiếng Việt miễn phí.`)}
   ogType="article"
   jsonLd={[ld, breadcrumb([['Trang chủ', '/'], ['Sách prompting', '/sach'], [b.title, `/sach/${b.slug}`]])]}
 >

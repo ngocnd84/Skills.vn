@@ -19,21 +19,22 @@ const faq = [
 
       <h2>App Claude (web, máy tính)</h2>
       <ol>
-        <li>Mở trang skill trên skills.vn, bấm <b>Tải SKILL.md</b>.</li>
-        <li>Tạo thư mục mang tên skill (ví dụ <code>soan-cong-van</code>), đặt file SKILL.md vào, rồi nén thư mục thành file .zip.</li>
-        <li>Trong Claude, mở Customize → Skills, bấm + rồi chọn Upload a skill và chọn file .zip.</li>
+        <li>Mở trang skill trên skills.vn, bấm <b>Tải file cài .zip</b>. Không cần giải nén.</li>
+        <li>Trong Claude, mở Customize → Skills, bấm + rồi chọn Upload a skill và chọn file .zip vừa tải.</li>
+        <li>Bật skill, mở cuộc trò chuyện mới và gõ thử câu lệnh mẫu trên trang skill.</li>
       </ol>
       <p>Cần gói Claude có hỗ trợ Skills và bật chạy mã trong phần cài đặt.</p>
 
       <h2>Claude Code</h2>
-      <p>Đặt file vào thư mục skill của Claude Code. Lần chạy sau Claude Code tự nhận skill.</p>
+      <p>Cách nhanh nhất trên Mac, Linux, WSL: bấm <b>Chép lệnh cài</b> trên trang skill rồi dán vào Terminal. Trên Windows, giải nén file .zip vào thư mục <code>.claude\skills</code> trong thư mục người dùng của bạn. Lần chạy sau Claude Code tự nhận skill.</p>
+      <p>Muốn tự đặt file, tải SKILL.md rồi dùng lệnh dưới đây. Tên thư mục phải trùng với dòng <code>name</code> ở đầu file.</p>
       <Cmd label="Skill dùng cho mọi dự án" cmd={"mkdir -p ~/.claude/skills/ten-skill\nmv ~/Downloads/SKILL.md ~/.claude/skills/ten-skill/"} />
       <Cmd label="Skill chỉ dùng trong một dự án" cmd={"mkdir -p .claude/skills/ten-skill\nmv ~/Downloads/SKILL.md .claude/skills/ten-skill/"} />
       <p>Codex dùng thư mục <code>~/.codex/skills/</code> theo cách tương tự.</p>
 
       <h2>ChatGPT, Gemini, Copilot</h2>
       <ol>
-        <li>Trên trang skill, bấm <b>Chép prompt mẫu</b>.</li>
+        <li>Trên trang skill, bấm <b>Chép prompt</b>.</li>
         <li>Dán vào khung chat, thay phần mô tả bằng dữ kiện thật của bạn.</li>
         <li>Muốn dùng lại nhiều lần, dán nội dung SKILL.md vào phần Custom Instructions hoặc tạo một GPT, Gem riêng.</li>
       </ol>

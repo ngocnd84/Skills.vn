@@ -1,20 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SkillCard from '../../components/SkillCard.astro';
-import { skills, categoryBySlug, skillBySlug, skillsIn, breadcrumb, faqLd, fitTitle, SITE, PUBLISHED } from '../../lib/site.js';
+import { skills, categoryBySlug, skillsIn, similarSkills, breadcrumb, fitTitle, clip, num, sentence, SITE } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return skills.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
 const cat = categoryBySlug[s.categorySlug];
-const related = s.related.map((r) => skillBySlug[r]).filter(Boolean);
-const sameCat = skillsIn(s.categorySlug).filter((x) => x.slug !== s.slug);
-const faq = [
-  [`Skill ${s.name} dùng để làm gì?`, s.description],
-  [`Cài skill ${s.name} vào Claude thế nào?`, `Tải file SKILL.md, đặt vào thư mục ${s.slug} rồi nén thành file .zip. Trong app Claude chọn Customize → Skills → Upload a skill. Với Claude Code, đặt file vào ~/.claude/skills/${s.slug}/SKILL.md.`],
-  [`Dùng ${s.name} với ChatGPT hoặc Gemini được không?`, 'Được. Chép prompt mẫu trên trang này, dán vào khung chat rồi bổ sung dữ kiện của bạn.'],
-];
+const similar = similarSkills(s);
+// Câu mẫu dùng chung cho mọi skill không nói thêm gì về skill này, nên chỉ hiện khi được viết riêng.
+const ownOutputs = /^(Kết quả theo đúng cấu trúc trong prompt|Bản nháp có cấu trúc, 3 lựa chọn)/.test(s.outputs) ? '' : s.outputs;
+const commands = [...new Set([s.examplePrompt, ...s.examples.slice(1).map((e) => e.prompt)])];
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -26,7 +23,6 @@ const ld = {
   genre: s.category,
   keywords: s.tags.join(', '),
   isAccessibleForFree: true,
-  datePublished: PUBLISHED,
   author: { '@type': 'Organization', name: 'skills.vn', url: SITE },
   publisher: { '@type': 'Organization', name: 'skills.vn', url: SITE },
 };
@@ -34,9 +30,9 @@ const title = fitTitle(`${s.name}: Claude Skill & prompt tiếng Việt`, `${s.n
 ---
 <Base
   title={title}
-  description={`${s.description} Tải SKILL.md cho Claude hoặc chép prompt mẫu cho ChatGPT, Gemini. Miễn phí.`.slice(0, 160)}
+  description={clip(`${sentence(s.description)} Tải về cài cho Claude hoặc chép prompt cho ChatGPT, Gemini. Miễn phí.`)}
   ogType="article"
-  jsonLd={[ld, breadcrumb([['Trang chủ', '/'], [cat.name, `/nganh/${cat.slug}`], [s.name, `/skill/${s.slug}`]]), faqLd(faq)]}
+  jsonLd={[ld, breadcrumb([['Trang chủ', '/'], [cat.name, `/nganh/${cat.slug}`], [s.name, `/skill/${s.slug}`]])]}
 >
   <div class="wrap">
     <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href={`/nganh/${cat.slug}`}>{cat.name}</a> / {s.subcategory}</nav>
@@ -50,82 +46,86 @@ const title = fitTitle(`${s.name}: Claude Skill & prompt tiếng Việt`, `${s.n
     <div class="detail">
       <div>
         {cat.note && <p class="notice">{cat.note}</p>}
+
+        <section id="cai-dat">
+          <h2>Dùng skill này</h2>
+          <ul class="ways">
+            <li>
+              <h3>App Claude</h3>
+              <p>Tải file .zip, mở Claude, vào Customize → Skills, bấm + rồi chọn Upload a skill.</p>
+              <button type="button" class="btn btn-primary btn-sm" data-zip={s.skillName}>Tải file cài .zip</button>
+            </li>
+            <li>
+              <h3>ChatGPT, Gemini</h3>
+              <p>Chép prompt, dán vào khung chat rồi thêm thông tin của bạn.</p>
+              <button type="button" class="btn btn-ghost btn-sm" data-copy-from="prompt-src" data-copy-msg="Đã chép prompt">Chép prompt</button>
+            </li>
+            <li>
+              <h3>Claude Code</h3>
+              <p>Chép lệnh cài rồi dán vào Terminal trên Mac, Linux hoặc WSL.</p>
+              <button type="button" class="btn btn-ghost btn-sm" data-install={s.skillName}>Chép lệnh cài</button>
+            </li>
+          </ul>
+          <p class="muted" style="margin-top:12px">Lần đầu dùng skill? Xem <a href="/huong-dan">hướng dẫn cài từng bước</a>.</p>
+        </section>
+
         <section>
-          <h2>Tổng quan</h2>
-          <p>{s.longDescription}</p>
-          <h3>Khi nào dùng</h3>
-          <ul>{s.whenToUse.map((w) => <li>{w}</li>)}</ul>
-          <div class="io">
-            <div><b>Bạn cung cấp</b>{s.inputs}</div>
-            <div><b>Bạn nhận được</b>{s.outputs}</div>
+          <h2>Khi nào dùng</h2>
+          <ul>{s.whenToUse.map((w) => <li>{sentence(w)}</li>)}</ul>
+          <p><b>Bạn cần đưa:</b> {sentence(s.inputs)}</p>
+          {ownOutputs && <p><b>Bạn nhận được:</b> {sentence(ownOutputs)}</p>}
+        </section>
+
+        <section>
+          <h2>Câu lệnh mẫu</h2>
+          <p class="muted">Cài skill xong, gõ như dưới đây rồi thay bằng tình huống của bạn.</p>
+          {commands.map((c) => <div class="cmd"><pre>{c}</pre><button type="button" class="copy" data-copy={c}>Chép</button></div>)}
+        </section>
+
+        <section id="prompt">
+          <div class="section-head" style="margin-bottom:12px">
+            <h2>Prompt</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy-from="prompt-src" data-copy-msg="Đã chép prompt">Chép prompt</button>
           </div>
+          <div class="code" tabindex="0"><pre id="prompt-src">{s.prompt}</pre></div>
         </section>
 
         <section id="skill-md">
           <div class="section-head" style="margin-bottom:12px">
             <h2>File SKILL.md</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-ghost btn-sm" data-copy-from="md-src" data-copy-msg="Đã chép SKILL.md">Chép</button>
-              <button class="btn btn-primary btn-sm" data-download="SKILL.md" data-copy-from="md-src">Tải SKILL.md</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-copy-from="md-src" data-copy-msg="Đã chép SKILL.md">Chép</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-download="SKILL.md">Tải SKILL.md</button>
             </div>
           </div>
-          <div class="code"><pre id="md-src">{s.skillMd}</pre></div>
-        </section>
-
-        <section id="prompt">
-          <div class="section-head" style="margin-bottom:12px">
-            <h2>Prompt mẫu</h2>
-            <button class="btn btn-ghost btn-sm" data-copy-from="prompt-src" data-copy-msg="Đã chép prompt">Chép prompt</button>
-          </div>
-          <p class="muted">Dùng được với ChatGPT, Gemini, Copilot hoặc Claude khi chưa cài skill.</p>
-          <div class="code"><pre id="prompt-src">{s.prompt}</pre></div>
-          <h3 style="margin-top:20px">Câu lệnh gọi skill</h3>
-          <div class="cmd"><pre>{s.examplePrompt}</pre><button class="copy" data-copy={s.examplePrompt}>Chép</button></div>
-        </section>
-
-        <section>
-          <h2>Ví dụ cách dùng</h2>
-          {s.examples.map((e) => (<><p class="cmd-label">{e.title}</p><div class="cmd"><pre>{e.prompt}</pre><button class="copy" data-copy={e.prompt}>Chép</button></div></>))}
-        </section>
-
-        <section>
-          <h2>Cách cài skill</h2>
-          <ol>
-            <li><b>App Claude (web, máy tính):</b> tải SKILL.md, đặt vào thư mục <code>{s.slug}</code>, nén thành .zip, rồi chọn Customize → Skills → Upload a skill.</li>
-            <li><b>Claude Code:</b> lưu file vào <code>~/.claude/skills/{s.slug}/SKILL.md</code>. Claude Code tự nhận skill ở lần chạy sau.</li>
-            <li><b>ChatGPT, Gemini, Copilot:</b> chép prompt mẫu ở trên và dán vào khung chat.</li>
-          </ol>
-          <p><a href="/huong-dan">Hướng dẫn cài skill chi tiết</a></p>
-        </section>
-
-        <section>
-          <h2>Câu hỏi thường gặp</h2>
-          {faq.map(([q, a]) => (<><h3>{q}</h3><p class="muted">{a}</p></>))}
+          <p class="muted">Toàn bộ nội dung skill, chỉ có văn bản, không kèm script. Bạn đọc và sửa trước khi cài được.</p>
+          <div class="code" tabindex="0"><pre id="md-src">{s.skillMd}</pre></div>
         </section>
       </div>
       <aside>
         <dl class="facts">
+          <dt>Giá</dt><dd>Miễn phí, không cần đăng ký</dd>
           <dt>Ngành</dt><dd><a href={`/nganh/${cat.slug}`}>{cat.name}</a></dd>
           <dt>Nhóm</dt><dd>{s.subcategory}</dd>
-          <dt>Dùng với</dt><dd>Claude, Claude Code (SKILL.md); ChatGPT, Gemini (prompt)</dd>
-          <dt>Giá</dt><dd>Miễn phí</dd>
-          <dt>Tác giả</dt><dd>skills.vn</dd>
+          <dt>Dùng với</dt><dd>Claude, Claude Code, ChatGPT, Gemini</dd>
         </dl>
         <div style="display:grid;gap:8px;margin-top:18px">
-          <button class="btn btn-primary" data-download="SKILL.md" data-copy-from="md-src">Tải SKILL.md</button>
-          <button class="btn btn-ghost" data-copy-from="prompt-src" data-copy-msg="Đã chép prompt">Chép prompt mẫu</button>
-          <button class="btn btn-ghost" data-fav={s.slug} aria-pressed="false" aria-label="Lưu vào yêu thích">♡</button>
+          <button type="button" class="btn btn-primary" data-zip={s.skillName}>Tải file cài .zip</button>
+          <button type="button" class="btn btn-ghost" data-copy-from="prompt-src" data-copy-msg="Đã chép prompt">Chép prompt</button>
+          <button type="button" class="btn btn-ghost" data-fav={s.slug} data-fav-long aria-pressed="false">♡ Lưu để dùng sau</button>
         </div>
+        <p class="muted" style="margin:16px 0 0;font-size:0.9rem">Cần skill viết theo quy trình của công ty bạn? <a href="/dich-vu?can=viet-rieng">Xem dịch vụ viết riêng</a>.</p>
       </aside>
     </div>
   </div>
 
   <section class="section section-alt">
     <div class="wrap">
-      <h2>Skill liên quan</h2>
-      <ul class="grid">{related.map((r) => <SkillCard skill={r} />)}</ul>
-      <h2 style="margin-top:40px">Cùng ngành {cat.name}</h2>
-      <ul class="grid">{sameCat.map((r) => <SkillCard skill={r} />)}</ul>
+      <div class="section-head">
+        <h2>Skill gần với việc này</h2>
+        <a class="btn btn-ghost" href={`/nganh/${cat.slug}`}>Cả {num(skillsIn(cat.slug).length)} skill ngành {cat.name}</a>
+      </div>
+      <ul class="grid">{similar.map((r) => <SkillCard skill={r} />)}</ul>
     </div>
   </section>
 </Base>

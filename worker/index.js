@@ -3,6 +3,7 @@ import * as orders from '../functions/api/orders/index.js';
 import * as orderByCode from '../functions/api/orders/[code].js';
 import * as sepay from '../functions/api/sepay.js';
 import * as leads from '../functions/api/leads.js';
+import { json } from '../lib/server.js';
 
 const routes = [
   { pattern: /^\/api\/orders\/?$/, mod: orders },
@@ -21,16 +22,19 @@ export default {
     for (const r of routes) {
       const m = url.pathname.match(r.pattern);
       if (!m) continue;
-      const handler = r.mod[METHOD[request.method]] || r.mod.onRequest;
-      if (!handler) return new Response('Method Not Allowed', { status: 405 });
-      const params = r.param ? { [r.param]: decodeURIComponent(m[1]) } : {};
+      const handler = r.mod[METHOD[request.method]];
+      if (!handler) {
+        const allow = Object.keys(METHOD).filter((k) => r.mod[METHOD[k]]).join(', ');
+        return json({ error: 'Cách gọi không được hỗ trợ.' }, 405, { allow });
+      }
       try {
+        const params = r.param ? { [r.param]: m[1] } : {};
         return await handler({ request, env, params, waitUntil: (p) => ctx.waitUntil(p) });
       } catch (err) {
         console.error(err);
-        return Response.json({ error: 'Lỗi máy chủ, vui lòng thử lại.' }, { status: 500 });
+        return json({ error: 'Lỗi máy chủ, vui lòng thử lại.' }, 500);
       }
     }
-    return Response.json({ error: 'Không tìm thấy.' }, { status: 404 });
+    return json({ error: 'Không tìm thấy.' }, 404);
   },
 };

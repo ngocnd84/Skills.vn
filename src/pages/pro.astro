@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import OrderDialog from '../components/OrderDialog.astro';
 import products from '../data/products.json';
 import site from '../data/site.json';
-import { vnd, breadcrumb, PLATFORMS as platforms } from '../lib/site.js';
+import { vnd, num, counts, breadcrumb, PLATFORMS as platforms } from '../lib/site.js';
 const open = site.orderingOpen;
 const STATUS = { 'dang-ban': 'Đang bán', 'sap-ra': 'Sắp ra mắt' };
 const faq = [
@@ -13,8 +13,9 @@ const faq = [
   ['Có hoàn tiền không?', 'Nếu skill không cài được trên công cụ đã ghi trong mô tả và chúng tôi không hỗ trợ được trong 7 ngày, bạn được hoàn tiền.'],
   ['Công ty cần hoá đơn VAT?', 'Có với mọi gói. Gửi tên công ty, mã số thuế, địa chỉ và mã đơn cho chúng tôi sau khi thanh toán.'],
 ];
-const offer = (price) => ({ '@type': 'Offer', price, priceCurrency: 'VND', availability: open ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', url: 'https://skills.vn/pro', seller: { '@type': 'Organization', name: 'skills.vn' } });
-const productLd = [
+const offer = (price) => ({ '@type': 'Offer', price, priceCurrency: 'VND', availability: 'https://schema.org/InStock', url: 'https://skills.vn/pro', seller: { '@type': 'Organization', name: 'skills.vn' } });
+// Chưa nhận đơn thì không khai giá bán cho Google.
+const productLd = !open ? [] : [
   ...products.packs.filter((p) => p.status === 'dang-ban').map((p) => ({ '@context': 'https://schema.org', '@type': 'Product', name: `Bộ skill ${p.name}`, description: p.summary, brand: { '@type': 'Brand', name: 'skills.vn' }, offers: offer(p.price) })),
   ...products.plans.map((p) => ({ '@context': 'https://schema.org', '@type': 'Product', name: `skills.vn ${p.name}`, description: `${p.for}. ${p.includes.join(', ')}.`, brand: { '@type': 'Brand', name: 'skills.vn' }, offers: offer(p.price) })),
 ];
@@ -26,15 +27,20 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     <p class="lead">Skill miễn phí trên mạng phần lớn viết cho thị trường Mỹ. Gói Pro là các bộ skill chúng tôi tự viết và tự dùng cho doanh nghiệp của mình: xưng hô, kênh bán, biểu mẫu và quy định của Việt Nam.</p>
   </section>
 
+  {!open && (
+    <div class="wrap"><p class="notice" style="margin:0">skills.vn chưa nhận đơn. Bấm "Báo tôi khi mở bán" và để lại email, chúng tôi báo bạn ngay khi bán được. <a href="/thu-vien">{num(counts.skills)} skill trong thư viện</a> vẫn miễn phí.</p></div>
+  )}
+
   <section class="wrap section" style="padding-top:24px">
     <div class="section-head"><h2>Các bộ skill</h2><p class="muted">Mua lẻ dùng trọn đời, hoặc có tất cả trong gói Pro.</p></div>
     <ul class="packs">
       {products.packs.map((p) => (
         <li class="pack">
           <div>
-            <h3 style="margin-bottom:4px">{p.name}</h3>
+            <h3 style="margin-bottom:4px">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
             <p class="muted" style="margin:0">{p.summary}</p>
             <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+            {p.url && <p style="margin:10px 0 0"><a href={p.url}>Xem video mẫu</a></p>}
           </div>
           <div>
             <p class={`status ${p.status}`} style="margin:0">{p.status === 'dang-ban' && !open ? 'Sắp mở bán' : STATUS[p.status]}</p>
@@ -44,7 +50,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             <p style="margin:0 0 8px;font-weight:700;font-size:1.2rem">{vnd(p.price)}</p>
             {p.status === 'dang-ban' && open
               ? <button class="btn btn-primary" data-order={p.id} data-name={p.name} data-price={vnd(p.price)}>Mua bộ này</button>
-              : <button class="btn btn-ghost" data-order={p.id} data-name={p.name} data-mode="waitlist">Báo tôi khi ra mắt</button>}
+              : <button class="btn btn-ghost" data-order={p.id} data-name={p.name} data-mode="waitlist">Báo tôi khi mở bán</button>}
           </div>
         </li>
       ))}
@@ -69,7 +75,23 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     <p class="muted" style="margin:16px 0 0">{site.vatIncluded ? 'Giá đã bao gồm thuế GTGT (nếu có)' : 'Giá chưa bao gồm thuế GTGT'}, không có phí vận chuyển. Xem <a href="/chinh-sach-gia">chính sách giá</a> và <a href="/chinh-sach-hoan-tien-cham-dut-dich-vu">hoàn tiền</a>.</p>
   </section>
 
-  <section class="wrap section" style="padding-top:8px">
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>Mua và nhận skill thế nào</h2>
+      <ol class="steps">
+        <li><h3>Xem kỹ rồi đặt</h3><p>Trước khi tạo đơn, bạn thấy lại tên sản phẩm và tổng tiền. Không có phí phát sinh.</p></li>
+        <li><h3>Quét QR chuyển khoản</h3><p>Tiền về tài khoản đứng tên công ty. Trang đơn hàng tự báo khi nhận được.</p></li>
+        <li><h3>Nhận skill qua email</h3><p>Thường trong 30 phút giờ hành chính, tối đa 1 ngày làm việc, kèm hướng dẫn cài.</p></li>
+      </ol>
+      <div class="trust">
+        <div><b>Không cài được thì hoàn tiền</b><p>Nếu skill không chạy trên công cụ đã ghi và chúng tôi không sửa được trong 7 ngày. <a href="/chinh-sach-hoan-tien-cham-dut-dich-vu">Xem điều kiện</a>.</p></div>
+        <div><b>Có công ty đứng sau</b><p>{site.company}, MST {site.taxCode}. Gọi <a href={`tel:${site.hotline.replace(/[^0-9+]/g, '')}`}>{site.hotline}</a> trong {site.workingHours}.</p></div>
+        <div><b>Không tự trừ tiền</b><p>Gói Pro hết hạn là dừng. Bạn giữ lại mọi bản đã tải.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
     <h2>Câu hỏi thường gặp</h2>
     <div class="measure">
       {faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}{q === 'Có hoàn tiền không?' && <> Chi tiết ở <a href="/dieu-khoan">điều khoản</a>.</>}</p></>))}

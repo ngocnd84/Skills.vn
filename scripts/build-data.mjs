@@ -2,6 +2,12 @@
 // Bỏ mọi số liệu tự đặt (sao, lượt cài, lượt copy, upvote) và tên tác giả giả.
 import fs from 'node:fs';
 
+// Chạy script này là mất toàn bộ skill thêm sau bản gốc 120 skill. Phải gõ thêm --ghi-de mới chạy.
+if (!process.argv[2] || !process.argv.includes('--ghi-de')) {
+  console.error('Script này GHI ĐÈ src/data bằng bản gốc 120 skill. Nếu chắc chắn: node scripts/build-data.mjs scripts/app-source.json --ghi-de');
+  process.exit(1);
+}
+
 const raw = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const out = new URL('../src/data/', import.meta.url);
 

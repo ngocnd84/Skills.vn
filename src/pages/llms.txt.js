@@ -1,5 +1,5 @@
 // /llms.txt: bản tóm tắt dạng Markdown cho các công cụ AI (ChatGPT, Claude, Perplexity) đọc nhanh nội dung site.
-import { skills, categories, bots, teams, books, skillsIn, counts } from '../lib/site.js';
+import { skills, categories, bots, teams, books, skillsIn, counts, num } from '../lib/site.js';
 import products from '../data/products.json';
 import site from '../data/site.json';
 
@@ -8,7 +8,7 @@ export function GET() {
   const lines = [
     '# skills.vn',
     '',
-    `> Thư viện Claude Skill và prompt tiếng Việt: ${counts.skills} skill, ${counts.prompts} prompt mẫu cho ${counts.categories} ngành nghề, ${counts.bots} mẫu bot, ${counts.teams} bot team và sách prompting 6 chương. Mỗi skill có file SKILL.md tải miễn phí (dùng cho Claude, Claude Code) và prompt mẫu (dùng cho ChatGPT, Gemini). Có gói Pro gồm bộ skill chuyên sâu cho nghiệp vụ Việt Nam và dịch vụ cài đặt cho doanh nghiệp.`,
+    `> Thư viện Claude Skill và prompt tiếng Việt: ${num(counts.skills)} skill kèm prompt mẫu cho ${counts.categories} ngành nghề, ${counts.bots} mẫu bot, ${counts.teams} bot team và sách prompting 6 chương. Mỗi skill có file cài miễn phí cho Claude, Claude Code và prompt mẫu cho ChatGPT, Gemini. Có gói Pro gồm bộ skill chuyên sâu cho nghiệp vụ Việt Nam và dịch vụ cài đặt cho doanh nghiệp.`,
     '',
     '## Trang chính',
     `- [Thư viện skill](${U}/thu-vien): tìm và lọc toàn bộ skill, prompt`,
@@ -21,8 +21,8 @@ export function GET() {
     '',
     ...categories.flatMap((c) => [
       `## ${c.title}`,
-      `${c.intro} (${U}/nganh/${c.slug})`,
-      ...skillsIn(c.slug).map((s) => `- [${s.name}](${U}/skill/${s.slug}): ${s.description}`),
+      `${c.intro} Đủ ${skillsIn(c.slug).length} skill: ${U}/nganh/${c.slug}`,
+      ...skillsIn(c.slug).slice(0, 8).map((s) => `- [${s.name}](${U}/skill/${s.slug}): ${s.description}`),
       '',
     ]),
     '## Mẫu bot',

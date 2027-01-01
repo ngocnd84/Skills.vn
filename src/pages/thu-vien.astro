@@ -2,16 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Library from '../components/Library.astro';
 import GopSkill from '../components/GopSkill.astro';
-import { skills, counts, breadcrumb, itemListLd } from '../lib/site.js';
+import { skills, counts, num, breadcrumb, itemListLd } from '../lib/site.js';
 ---
 <Base
-  title={`Thư viện ${counts.skills} Claude Skill & prompt tiếng Việt`}
-  description={`Tìm trong ${counts.skills} Claude Skill và ${counts.prompts} prompt mẫu tiếng Việt, lọc theo ${counts.categories} ngành. Chép prompt hoặc tải SKILL.md miễn phí, lưu skill yêu thích.`}
-  jsonLd={[breadcrumb([['Trang chủ', '/'], ['Thư viện', '/thu-vien']]), itemListLd(skills, 'Thư viện Claude Skill tiếng Việt')]}
+  title={`Thư viện ${num(counts.skills)} Claude Skill & prompt tiếng Việt`}
+  description={`Tìm trong ${num(counts.skills)} Claude Skill kèm prompt tiếng Việt, lọc theo ${counts.categories} ngành. Tải về cài hoặc chép prompt miễn phí, không cần đăng ký.`}
+  jsonLd={[breadcrumb([['Trang chủ', '/'], ['Thư viện', '/thu-vien']]), itemListLd(skills.slice(0, 24), 'Thư viện Claude Skill tiếng Việt')]}
 >
   <section class="wrap" style="padding-top:36px">
     <h1 style="font-size:clamp(1.9rem,4.5vw,3rem)">Thư viện Claude Skill & prompt tiếng Việt</h1>
-    <p class="lead">{counts.skills} skill, {counts.prompts} prompt mẫu, {counts.categories} ngành nghề. Gõ việc bạn cần làm, lọc theo ngành, bấm tim để lưu skill hay dùng.</p>
+    <p class="lead">{num(counts.skills)} skill kèm prompt mẫu cho {counts.categories} ngành nghề. Gõ việc bạn cần làm, lọc theo ngành, bấm tim để lưu skill hay dùng.</p>
     <Library />
   </section>
   <section class="wrap section" id="gop-skill">

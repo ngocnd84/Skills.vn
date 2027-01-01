@@ -289,3 +289,41 @@ dialog::backdrop { background: rgba(8, 20, 14, 0.55); }
 .legal-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
 .legal-grid h2 { text-transform: uppercase; font-size: 0.85rem; }
 @media (max-width: 860px) { .legal-grid { grid-template-columns: 1fr; } }
+
+/* Bổ sung 01/01/2027 */
+.skip:focus { position: fixed; top: 10px; left: 10px; z-index: 60; width: auto; height: auto; clip: auto; overflow: visible; padding: 10px 16px; background: var(--card); color: var(--ink); border-radius: var(--radius-s); box-shadow: var(--shadow); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.card-actions .fav { margin-left: auto; }
+.search:focus-within { border-color: var(--accent-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.search-sm { max-width: 520px; margin-top: 20px; }
+.search input { text-overflow: ellipsis; }
+.lib-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.lib-filters .result-meta { margin: 0 0 0 auto; }
+.lib-cat { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
+.lib-cat select { font: inherit; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; max-width: 220px; }
+.lib-more { text-align: center; margin-top: 24px; }
+.ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ways li { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius-m); padding: 18px; background: var(--card); }
+.ways h3 { margin: 0 0 6px; }
+.ways p { font-size: 0.92rem; color: var(--muted); margin: 0 0 14px; }
+.ways .btn { margin-top: auto; }
+.detail section { scroll-margin-top: 84px; }
+#lien-he, #gop-skill, .service, .card[id] { scroll-margin-top: 84px; }
+.pay-done { grid-template-columns: minmax(0, 1fr); }
+.notice a { color: inherit; }
+.steps { list-style: none; counter-reset: buoc; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.steps li { counter-increment: buoc; }
+.steps li::before { content: counter(buoc); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; margin-bottom: 12px; }
+.steps h3, .steps p, .trust p { margin: 0; }
+.steps p, .trust p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.service { display: flex; flex-direction: column; align-items: flex-start; }
+.service .btn { margin-top: auto; }
+[aria-invalid='true'] { border-color: var(--danger) !important; }
+@media (max-width: 760px) {
+  .ways, .steps, .trust { grid-template-columns: 1fr; }
+  .lib-filters .result-meta { margin: 0; width: 100%; }
+  .card-actions .btn-sm, .chip, .lib-cat select { min-height: 40px; }
+  .fav { width: 40px; height: 40px; }
+  .search input { font-size: 1rem; }
+}

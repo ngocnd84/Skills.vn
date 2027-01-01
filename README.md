@@ -1,6 +1,6 @@
 # skills.vn
 
-Thư viện 120 Claude Skill và prompt tiếng Việt cho 24 ngành nghề, 18 mẫu bot, 8 bot team và sách prompting 6 chương. Mỗi skill có trang riêng (tải SKILL.md, chép prompt). Có gói Pro bán bằng chuyển khoản (SePay tự xác nhận) và form đặt dịch vụ cài đặt.
+Thư viện hơn 3.600 Claude Skill và prompt tiếng Việt cho 25 ngành nghề, 18 mẫu bot, 8 bot team và sách prompting 6 chương. Mỗi skill có trang riêng (tải file cài .zip, chép prompt, chép lệnh cài). Có gói Pro bán bằng chuyển khoản (SePay tự xác nhận) và form đặt dịch vụ cài đặt.
 
 - **Giao diện:** Astro, xuất ra trang tĩnh (nhanh, SEO tốt, không cần server).
 - **Phần động:** Cloudflare Worker (`worker/index.js` chuyển `/api/*` tới các hàm trong thư mục `functions/`) (tạo đơn, nhận webhook SePay, nhận form liên hệ).
@@ -73,14 +73,13 @@ Sau khi thêm biến hoặc binding, vào **Deployments** → **Retry deployment
 
 **Đã làm sẵn trong code:**
 - Mỗi trang có tiêu đề, mô tả, canonical riêng; tiêu đề chọn theo từ khoá có lượt tìm thật tại Việt Nam (11/2026): "claude skill" ~3.600/tháng, "agent skills" ~2.900, "n8n workflow" ~1.000, "claude code skill" ~880, "skill claude" ~720 và đang tăng.
-- 9 trang nhóm tĩnh (`/thu-vien/tieng-viet`, `/thu-vien/tu-dong-hoa`…) để lên top các cụm "skill tiếng Việt", "workflow n8n mẫu".
+- 25 trang ngành (`/nganh/...`) liên kết tới đủ mọi skill của ngành.
 - Dữ liệu cấu trúc JSON-LD: Organization, BreadcrumbList, ItemList, SoftwareSourceCode, Product + Offer (giá VND), FAQPage, Service.
-- Sitemap có lastmod theo ngày build, robots.txt, ảnh chia sẻ Facebook/Zalo 1200×630 (`public/og.png`).
+- Sitemap, robots.txt, ảnh chia sẻ Facebook/Zalo 1200×630 (`public/og.png`).
 - `/llms.txt` tóm tắt toàn bộ site cho công cụ AI đọc.
 - Bản xem trước `*.workers.dev` gắn `noindex` để không trùng nội dung với skills.vn.
 - Font tự host (không gọi Google Fonts), trang tĩnh, CSS gọn: tốc độ tải tốt cho Core Web Vitals.
 
-**Để lên top lâu dài:** mỗi tuần thêm 3–5 skill tiếng Việt vào thư viện và 1 bài hướng dẫn (ví dụ "Cách cài Claude Skill trên điện thoại", "10 workflow n8n cho shop online"). Nội dung mới đều đặn quan trọng hơn mọi thiết lập kỹ thuật.
 
 ---
 
@@ -88,9 +87,15 @@ Sau khi thêm biến hoặc binding, vào **Deployments** → **Retry deployment
 
 **Thêm hoặc sửa skill trong thư viện:** sửa trực tiếp `src/data/skills.json` (mỗi skill một khối: `slug`, `name`, `category`, `categorySlug`, `description`, `skillMd`, `prompt`...). Ngành ở `src/data/categories.json`, bot ở `bots.json`, team ở `teams.json`, sách ở `books.json`. Đẩy lên GitHub là Cloudflare tự build lại.
 
+**Trước khi đẩy lên:** chạy `npm run check` (kiểm dữ liệu: thiếu trường, trùng tên, skill không cài được) và `npm test` (đặt mua, webhook SePay, form, tìm kiếm).
+
+**Phần đầu file SKILL.md** do `src/lib/skill-file.js` tự dựng lúc build: tên tối đa 64 ký tự, không chứa "claude" hay "anthropic", mô tả luôn đọc được. Không cần sửa tay trong `skills.json`.
+
 **Đổi giá, thêm bộ Pro:** sửa `src/data/products.json`. Đổi `status` từ `sap-ra` sang `dang-ban` là bộ đó mở bán.
 
 **Thông tin công ty ở chân trang:** điền `taxCode`, `address`, `email`, `hotline`, `zalo` trong `src/data/site.json`.
+
+**Mở, tắt nhận đơn:** `orderingOpen` trong `src/data/site.json`. Chỉ mở khi Sở Công Thương đã xác nhận.
 
 **Khi có đơn đã thanh toán:** Telegram báo "ĐÃ THANH TOÁN" kèm tên, SĐT, email → gửi file skill cho khách. Xem toàn bộ đơn trong D1 Console:
 ```sql
@@ -114,6 +119,8 @@ src/data/        skills.json, categories.json, bots.json, teams.json, books.json
 src/pages/       trang chủ, thư viện, chi tiết skill, Pro, dịch vụ, thanh toán, hướng dẫn, điều khoản
 functions/api/   orders (tạo/xem đơn), sepay (webhook), leads (form liên hệ)
 lib/server.js    mã dùng chung cho functions
-scripts/         build-data.mjs + app-source.json: tạo lại src/data từ bản thiết kế gốc (App.tsx). Chỉ chạy khi muốn ghi đè toàn bộ dữ liệu.
+src/lib/         tìm kiếm, tạo file .zip, form, trang thanh toán (chạy trên trình duyệt)
+scripts/         check-data.mjs kiểm dữ liệu; merge-skills.mjs gộp skill mới. build-data.mjs GHI ĐÈ về bản gốc 120 skill, không chạy.
+tests/           bài kiểm tra tự động
 schema.sql       bảng D1
 ```

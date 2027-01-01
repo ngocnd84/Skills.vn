@@ -13,6 +13,10 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "skillsvn", "database_id": "ecfd9441-65ec-42f5-b791-ca3c7e197924" }
   ],
+  // Chặn gửi form dồn dập: tối đa 10 lần mỗi phút từ một địa chỉ mạng.
+  "ratelimits": [
+    { "name": "API_LIMITER", "namespace_id": "7701", "simple": { "limit": 10, "period": 60 } }
+  ],
   "observability": { "enabled": true },
   // Biến công khai. Biến bí mật (SEPAY_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN...) đặt trong
   // Cloudflare → skills-vn → Settings → Variables and Secrets, không ghi vào đây.

@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import SkillCard from '../components/SkillCard.astro';
 import GopSkill from '../components/GopSkill.astro';
 import site from '../data/site.json';
-import { categories, featured, bots, teams, books, counts, skillsIn, itemListLd, faqLd, SITE } from '../lib/site.js';
+import { categories, featured, bots, teams, books, counts, num, skillsIn, itemListLd, faqLd, SITE } from '../lib/site.js';
 
 const suggestions = ['hợp đồng', 'PRD', 'SEO', 'menu', 'tour', 'thuế', 'BĐS', 'xe', 'giáo án', 'Shopee'];
 const faq = [
   ['Claude Skill là gì?', 'Claude Skill là một thư mục có file SKILL.md chứa hướng dẫn cho AI: dùng khi nào, làm theo các bước nào, kiểm tra ra sao. Cài một lần, Claude tự dùng khi việc bạn nhờ khớp với mô tả của skill.'],
-  ['Skill trên skills.vn có mất phí không?', `Toàn bộ ${counts.skills} skill và prompt mẫu trong thư viện đều miễn phí. Gói Pro là các bộ skill chuyên sâu viết riêng cho doanh nghiệp Việt, bán riêng.`],
+  ['Skill trên skills.vn có mất phí không?', `Toàn bộ ${num(counts.skills)} skill và prompt mẫu trong thư viện đều miễn phí. Gói Pro là các bộ skill chuyên sâu viết riêng cho doanh nghiệp Việt, bán riêng.`],
   ['Dùng skill với ChatGPT hay Gemini được không?', 'Được. File SKILL.md cài trực tiếp cho Claude và Claude Code. Với ChatGPT, Gemini hay Copilot, bạn chép phần prompt mẫu trên mỗi trang skill và dán vào khung chat.'],
   ['Tôi có thể góp skill của mình không?', 'Có. Gửi skill qua form góp skill ở cuối trang. Chúng tôi đọc, thử và đăng lên thư viện kèm tên bạn nếu bạn đồng ý.'],
 ];
@@ -31,26 +31,26 @@ const webLd = {
 };
 ---
 <Base
-  description={`${counts.skills} Claude Skill và prompt tiếng Việt cho ${counts.categories} ngành: viết content, hợp đồng, thuế, bất động sản, Shopee, giáo án. Tải SKILL.md hoặc chép prompt miễn phí.`}
+  description={`${num(counts.skills)} Claude Skill và prompt tiếng Việt cho ${counts.categories} ngành: viết content, hợp đồng, thuế, bất động sản, Shopee, giáo án. Tải về cài hoặc chép prompt miễn phí.`}
   jsonLd={[orgLd, webLd, itemListLd(featured, 'Skill nổi bật'), faqLd(faq)]}
 >
   <section class="hero-grid">
     <div class="wrap hero">
-      <p class="badge" style="display:inline-block">Claude Skill · Prompt · Bot · 24 ngành nghề</p>
+      <p class="badge" style="display:inline-block">Miễn phí · Không cần đăng ký · {counts.categories} ngành nghề</p>
       <h1>Thư viện Claude Skill & prompt tiếng Việt cho mọi ngành nghề</h1>
-      <p class="lead">{counts.skills} skill và {counts.prompts} prompt mẫu viết sẵn cho công việc thật ở Việt Nam: soạn hợp đồng, kê khai thuế, đăng tin BĐS, tối ưu Shopee, lên giáo án. Tải SKILL.md cho Claude hoặc chép prompt cho ChatGPT, Gemini.</p>
+      <p class="lead">{num(counts.skills)} skill kèm prompt viết sẵn cho công việc thật ở Việt Nam: soạn hợp đồng, kê khai thuế, đăng tin BĐS, tối ưu Shopee, lên giáo án. Tải về cài cho Claude hoặc chép prompt cho ChatGPT, Gemini.</p>
       <form class="search" role="search" action="/thu-vien" method="get">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr-only" for="home-q">Tìm skill</label>
-        <input id="home-q" name="q" type="search" placeholder="Tìm skill: thuế, BĐS, xe, tour, menu, hợp đồng..." />
+        <input id="home-q" name="q" type="search" placeholder="Bạn cần làm việc gì?" />
         <button class="btn btn-primary" type="submit">Tìm skill</button>
       </form>
-      <p class="suggest">Tìm nhiều: {suggestions.map((s) => <a href={`/thu-vien?q=${encodeURIComponent(s)}`}>{s}</a>)}</p>
+      <p class="suggest">Ví dụ: {suggestions.map((s) => <a href={`/thu-vien?q=${encodeURIComponent(s)}`}>{s}</a>)}</p>
       <div class="stats">
-        <div><b>{counts.skills}</b><span>Skill</span></div>
-        <div><b>{counts.prompts}</b><span>Prompt mẫu</span></div>
+        <div><b>{num(counts.skills)}</b><span>Skill kèm prompt</span></div>
         <div><b>{counts.categories}</b><span>Ngành nghề</span></div>
-        <div><b>{counts.bots} + {counts.teams}</b><span>Mẫu bot & team</span></div>
+        <div><b>{counts.bots}</b><span>Mẫu bot</span></div>
+        <div><b>{counts.chapters}</b><span>Chương sách prompting</span></div>
       </div>
     </div>
   </section>
@@ -58,7 +58,7 @@ const webLd = {
   <section class="wrap section">
     <div class="section-head">
       <div><p class="eyebrow">Skill nổi bật</p><h2>Chọn skill, chép là chạy</h2></div>
-      <a class="btn btn-ghost" href="/thu-vien">Xem cả {counts.skills} skill</a>
+      <a class="btn btn-ghost" href="/thu-vien">Xem cả {num(counts.skills)} skill</a>
     </div>
     <ul class="grid">{featured.map((s) => <SkillCard skill={s} />)}</ul>
   </section>

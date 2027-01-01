@@ -46,7 +46,9 @@ const bookLd = {
     </div>
   </section>
 
-  <script define:vars={{ quiz }}>
+  <script type="application/json" id="quiz-data" set:html={JSON.stringify(quiz).replace(/</g, '\\u003c')} />
+  <script>
+    const quiz = JSON.parse(document.getElementById('quiz-data').textContent);
     let step = 0, score = 0;
     const qEl = document.getElementById('quiz-q');
     const opts = document.getElementById('quiz-opts');

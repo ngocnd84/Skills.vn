@@ -1,4 +1,5 @@
 ---
+import FormNote from './FormNote.astro';
 // Một hộp thoại dùng chung: mua hàng (tạo đơn + chuyển sang trang thanh toán) hoặc đăng ký chờ ra mắt.
 ---
 <dialog id="order-dialog" aria-labelledby="od-title">
@@ -9,8 +10,8 @@
     <input type="hidden" name="productId" />
     <input type="hidden" name="mode" />
     <label>Họ tên<input name="name" required autocomplete="name" maxlength="80" /></label>
-    <label>Email nhận skill<input name="email" type="email" required autocomplete="email" maxlength="120" /></label>
-    <label>Số điện thoại hoặc Zalo<input name="phone" type="tel" required autocomplete="tel" maxlength="20" /></label>
+    <label><span id="od-email-label">Email nhận skill</span><input name="email" type="email" required autocomplete="email" maxlength="120" /></label>
+    <label>Số điện thoại hoặc Zalo <span class="hint" id="od-phone-hint" hidden>(không bắt buộc)</span><input name="phone" type="tel" autocomplete="tel" maxlength="20" /></label>
     <div id="od-review" class="notice" hidden>
       <b>Rà soát đơn hàng</b>
       <div id="od-review-line"></div>
@@ -19,40 +20,46 @@
       <input type="checkbox" id="od-consent" name="consent" style="margin-top:4px;flex:none;width:18px;height:18px" />
       <span>Tôi đã rà soát thông tin đơn hàng và đồng ý với <a href="/dieu-khoan" target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a>, <a href="/chinh-sach-gia" target="_blank" rel="noopener noreferrer">Chính sách giá</a>, <a href="/chinh-sach-hoan-tien-cham-dut-dich-vu" target="_blank" rel="noopener noreferrer">Chính sách hoàn tiền</a> và <a href="/quyen-va-nghia-vu-cua-cac-ben" target="_blank" rel="noopener noreferrer">Quyền và nghĩa vụ của các bên</a>.</span>
     </label>
+    <FormNote />
     <p class="form-msg" id="od-msg" role="status"></p>
     <button class="btn btn-primary" type="submit" id="od-submit"></button>
   </form>
 </dialog>
 <script>
-  const dlg = document.getElementById('order-dialog');
-  const form = document.getElementById('od-form');
-  const msg = document.getElementById('od-msg');
-  const submit = document.getElementById('od-submit');
-  const consent = document.getElementById('od-consent');
-  const consentWrap = document.getElementById('od-consent-wrap');
-  const review = document.getElementById('od-review');
-  const syncSubmit = () => { submit.disabled = form.mode.value === 'buy' && !consent.checked; };
+  import { post, say, fail, okEmail, okPhone } from '../lib/form.js';
+  const $ = (id) => document.getElementById(id);
+  const dlg = $('order-dialog');
+  const form = $('od-form');
+  const msg = $('od-msg');
+  const submit = $('od-submit');
+  const consent = $('od-consent');
+  const el = form.elements;
+  const syncSubmit = () => { submit.disabled = el.mode.value === 'buy' && !consent.checked; };
   consent.addEventListener('change', syncSubmit);
   dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-order]');
     if (!btn) return;
-    const mode = btn.dataset.mode || 'buy';
-    form.productId.value = btn.dataset.order;
-    form.mode.value = mode;
-    document.getElementById('od-title').textContent = mode === 'buy' ? `Mua ${btn.dataset.name}` : `Báo tôi khi ${btn.dataset.name} ra mắt`;
-    document.getElementById('od-sub').textContent = mode === 'buy'
-      ? `${btn.dataset.price}. Bước sau bạn quét mã QR để chuyển khoản, hệ thống tự xác nhận.`
-      : 'Chúng tôi gửi email khi bộ này mở bán, kèm giá ưu đãi cho người đăng ký sớm.';
-    submit.textContent = mode === 'buy' ? 'Tạo đơn và lấy mã QR' : 'Đăng ký nhận tin';
+    const { order, name, price } = btn.dataset;
+    const buying = (btn.dataset.mode || 'buy') === 'buy';
+    el.productId.value = order;
+    el.mode.value = buying ? 'buy' : 'waitlist';
+    $('od-title').textContent = buying ? `Mua ${name}` : `Báo tôi khi mở bán ${name}`;
+    $('od-sub').textContent = buying
+      ? `${price}. Bước sau bạn quét mã QR để chuyển khoản, hệ thống tự xác nhận.`
+      : 'Để lại email, chúng tôi báo bạn khi mở bán. Chưa phải đặt mua, chưa phải trả tiền.';
+    submit.textContent = buying ? 'Tạo đơn và lấy mã QR' : 'Báo tôi khi mở bán';
+    submit.hidden = false;
     msg.textContent = '';
-    msg.className = 'form-msg';
-    const buying = mode === 'buy';
     consent.checked = false;
-    consentWrap.hidden = !buying;
-    review.hidden = !buying;
-    document.getElementById('od-review-line').textContent = buying ? `${btn.dataset.name}: ${btn.dataset.price}. Sản phẩm số giao qua email, không có phí vận chuyển.` : '';
+    $('od-email-label').textContent = buying ? 'Email nhận skill' : 'Email';
+    $('od-phone-hint').hidden = buying;
+    el.phone.required = buying;
+    $('od-consent-wrap').hidden = !buying;
+    $('od-review').hidden = !buying;
+    $('od-review-line').textContent = buying ? `${name}: ${price}. Sản phẩm số giao qua email, không có phí vận chuyển.` : '';
     syncSubmit();
     dlg.showModal();
   });
@@ -60,36 +67,28 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
-    data.consent = consent.checked;
-    if (data.mode === 'buy' && !data.consent) {
-      msg.textContent = 'Bạn cần tích đồng ý với điều khoản trước khi tạo đơn.';
-      msg.className = 'form-msg error';
-      return;
-    }
-    if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || data.phone.replace(/\D/g, '').length < 9) {
-      msg.textContent = 'Kiểm tra lại họ tên, email và số điện thoại (ít nhất 9 chữ số).';
-      msg.className = 'form-msg error';
-      return;
-    }
+    const buying = data.mode === 'buy';
+    if (!data.name.trim()) return fail(msg, 'Cần họ tên của bạn.', el.name);
+    if (!okEmail(data.email)) return fail(msg, 'Email chưa đúng.', el.email);
+    if (buying && !okPhone(data.phone)) return fail(msg, 'Số điện thoại cần ít nhất 9 chữ số.', el.phone);
+    if (buying && !consent.checked) return fail(msg, 'Bạn cần tích đồng ý với điều khoản trước khi tạo đơn.', consent);
     submit.disabled = true;
+    let leaving = false;
     try {
-      const url = data.mode === 'buy' ? '/api/orders' : '/api/leads';
-      const body = data.mode === 'buy' ? data : { ...data, type: 'cho-ra-mat', need: data.productId };
-      const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(out.error || 'Không tạo được yêu cầu. Thử lại sau ít phút.');
-      if (data.mode === 'buy') {
+      if (buying) {
+        const out = await post('/api/orders', { ...data, consent: true });
+        leaving = true;
         location.href = `/thanh-toan?ma=${encodeURIComponent(out.code)}`;
-      } else {
-        msg.textContent = 'Đã đăng ký. Chúng tôi sẽ email cho bạn khi mở bán.';
-        msg.className = 'form-msg ok';
-        form.reset();
+        return;
       }
+      await post('/api/leads', { type: 'cho-ra-mat', name: data.name, email: data.email, phone: data.phone, need: data.productId, xac_nhan_phu: data.xac_nhan_phu });
+      form.reset();
+      submit.hidden = true;
+      say(msg, 'Đã ghi nhận. Chúng tôi sẽ email cho bạn khi mở bán.', true);
     } catch (err) {
-      msg.textContent = err.message;
-      msg.className = 'form-msg error';
+      say(msg, err.message);
     } finally {
-      syncSubmit();
+      if (!leaving) syncSubmit();
     }
   });
 </script>

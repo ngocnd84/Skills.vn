@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import products from '../data/products.json';
+import FormNote from '../components/FormNote.astro';
 import { breadcrumb } from '../lib/site.js';
 const serviceLd = products.services.map((x) => ({ '@context': 'https://schema.org', '@type': 'Service', name: x.name, description: x.summary, areaServed: 'VN', provider: { '@type': 'Organization', name: 'skills.vn', url: 'https://skills.vn' } }));
 ---
@@ -12,10 +13,11 @@ const serviceLd = products.services.map((x) => ({ '@context': 'https://schema.or
   <section class="wrap section" style="padding-top:12px">
     <div class="services">
       {products.services.map((s) => (
-        <div class="service">
+        <div class="service" id={s.id}>
           <h3>{s.name}</h3>
           <p class="price">{s.price}</p>
           <p class="muted">{s.summary}</p>
+          <a class="btn btn-ghost btn-sm" href={`/dich-vu?can=${s.id}#lien-he`} data-need={s.id}>Hỏi về dịch vụ này</a>
         </div>
       ))}
     </div>
@@ -36,8 +38,8 @@ const serviceLd = products.services.map((x) => ({ '@context': 'https://schema.or
         <h2 style="font-size:1.3rem;margin:0">Đặt lịch tư vấn</h2>
         <label>Họ tên<input name="name" required autocomplete="name" maxlength="80" /></label>
         <label>Số điện thoại hoặc Zalo<input name="phone" type="tel" required autocomplete="tel" maxlength="20" /></label>
-        <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" /></label>
-        <label>Công ty<input name="company" autocomplete="organization" maxlength="120" /></label>
+        <label>Email <span class="hint">(không bắt buộc)</span><input name="email" type="email" autocomplete="email" maxlength="120" /></label>
+        <label>Công ty <span class="hint">(không bắt buộc)</span><input name="company" autocomplete="organization" maxlength="120" /></label>
         <label>Bạn cần gì
           <select name="type">
             {products.services.map((s) => <option value={s.id}>{s.name}</option>)}
@@ -46,36 +48,38 @@ const serviceLd = products.services.map((x) => ({ '@context': 'https://schema.or
           </select>
         </label>
         <label>Mô tả ngắn<textarea name="need" rows="4" maxlength="1500" placeholder="Ví dụ: đội 6 người bán hàng qua Zalo, muốn AI soạn báo giá và nhắc khách"></textarea></label>
+        <FormNote />
         <p class="form-msg" id="lead-msg" role="status"></p>
         <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
       </form>
     </div>
   </section>
   <script>
+    import { post, say, fail, okPhone } from '../lib/form.js';
     const form = document.getElementById('lead-form');
     const msg = document.getElementById('lead-msg');
-    const params = new URLSearchParams(location.search);
-    if (params.get('can')) form.type.value = params.get('can');
+    const pick = form.elements.type;
+    const choose = (v) => { if ([...pick.options].some((o) => o.value === v)) pick.value = v; };
+    choose(new URLSearchParams(location.search).get('can'));
+    document.querySelectorAll('[data-need]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      choose(a.dataset.need);
+      document.getElementById('lien-he').scrollIntoView();
+      form.elements.name.focus({ preventScroll: true });
+    }));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = Object.fromEntries(new FormData(form));
-      if (!data.name.trim() || data.phone.replace(/\D/g, '').length < 9) {
-        msg.textContent = 'Cần họ tên và số điện thoại (ít nhất 9 chữ số) để chúng tôi gọi lại.';
-        msg.className = 'form-msg error';
-        return;
-      }
+      if (!data.name.trim()) return fail(msg, 'Cần họ tên của bạn.', form.elements.name);
+      if (!okPhone(data.phone)) return fail(msg, 'Cần số điện thoại có ít nhất 9 chữ số để chúng tôi gọi lại.', form.elements.phone);
       const btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
       try {
-        const res = await fetch('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
-        const out = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(out.error || 'Chưa gửi được. Thử lại sau ít phút.');
-        msg.textContent = 'Đã nhận yêu cầu. Chúng tôi sẽ gọi lại trong giờ làm việc.';
-        msg.className = 'form-msg ok';
+        await post('/api/leads', data);
         form.reset();
+        say(msg, 'Đã nhận yêu cầu. Chúng tôi sẽ gọi lại trong giờ làm việc.', true);
       } catch (err) {
-        msg.textContent = err.message;
-        msg.className = 'form-msg error';
+        say(msg, err.message);
       } finally {
         btn.disabled = false;
       }

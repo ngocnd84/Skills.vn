@@ -1,5 +1,6 @@
 ---
 import { categories } from '../lib/site.js';
+import FormNote from './FormNote.astro';
 ---
 <form class="form form-card" id="gop-form" novalidate>
   <h3 style="font-size:1.25rem;margin:0">Góp một skill cho cộng đồng</h3>
@@ -12,36 +13,30 @@ import { categories } from '../lib/site.js';
   <label>Nội dung SKILL.md hoặc prompt <span class="hint">(không bắt buộc)</span><textarea name="content" rows="5" maxlength="6000"></textarea></label>
   <label>Tên của bạn<input name="name" required maxlength="80" autocomplete="name" /></label>
   <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+  <FormNote />
   <p class="form-msg" id="gop-msg" role="status"></p>
   <button class="btn btn-primary" type="submit">Gửi skill</button>
 </form>
 <script>
+  import { post, say, fail, okEmail } from '../lib/form.js';
   const form = document.getElementById('gop-form');
   const msg = document.getElementById('gop-msg');
-  form?.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    if (!d.skill.trim() || !d.desc.trim() || !d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email)) {
-      msg.textContent = 'Cần tên skill, mô tả, tên và email của bạn.';
-      msg.className = 'form-msg error';
-      return;
-    }
+    const el = form.elements;
+    if (!d.skill.trim()) return fail(msg, 'Cần tên skill.', el.skill);
+    if (!d.desc.trim()) return fail(msg, 'Cần một hai câu nói skill làm gì.', el.desc);
+    if (!d.name.trim()) return fail(msg, 'Cần tên của bạn.', el.name);
+    if (!okEmail(d.email)) return fail(msg, 'Email chưa đúng.', el.email);
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     try {
-      const res = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ type: 'gop-skill', name: d.name, email: d.email, company: d.category, need: `${d.skill}\n\n${d.desc}\n\n${d.content}` }),
-      });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(out.error || 'Chưa gửi được. Thử lại sau ít phút.');
-      msg.textContent = 'Đã nhận skill của bạn. Chúng tôi sẽ email khi đăng lên thư viện.';
-      msg.className = 'form-msg ok';
+      await post('/api/leads', { type: 'gop-skill', name: d.name, email: d.email, company: d.category, need: `${d.skill}\n\n${d.desc}\n\n${d.content}`, xac_nhan_phu: d.xac_nhan_phu });
       form.reset();
+      say(msg, 'Đã nhận skill của bạn. Chúng tôi sẽ email khi đăng lên thư viện.', true);
     } catch (err) {
-      msg.textContent = err.message;
-      msg.className = 'form-msg error';
+      say(msg, err.message);
     } finally {
       btn.disabled = false;
     }
