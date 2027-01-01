@@ -31,6 +31,56 @@
   ],
   "packs": [
     {
+      "id": "bo-xuong-video",
+      "name": "Xưởng Video Bán Hàng",
+      "price": 499000,
+      "status": "dang-ban",
+      "url": "/mau/video-ban-hang.mp4",
+      "summary": "Đưa ảnh sản phẩm và giá, nhận file video MP4 có chữ tiếng Việt để đăng TikTok, Reels, Facebook. Dựng ngay trên máy, không tốn phí tạo video AI.",
+      "items": [
+        "Dựng video từ ảnh, làm hàng loạt từ bảng sản phẩm",
+        "Kịch bản và câu mở đầu",
+        "Phụ đề tô màu từng tiếng",
+        "Ảnh quảng cáo đủ 4 cỡ"
+      ],
+      "platforms": [
+        "claude-app",
+        "claude-code"
+      ]
+    },
+    {
+      "id": "bo-chot-don",
+      "name": "Chốt Đơn và Lãi Thật",
+      "price": 299000,
+      "status": "dang-ban",
+      "summary": "Trả lời inbox đúng giọng shop, biết mỗi đơn lãi bao nhiêu sau phí sàn và hoàn hàng, biết hôm nay cần nhắc khách nào.",
+      "items": [
+        "20 tình huống inbox khó",
+        "Tính lãi từng đơn, xuất Excel có công thức",
+        "Tìm chỗ khách bỏ đi trong lịch sử chat",
+        "Báo giá và lịch nhắc khách"
+      ],
+      "platforms": [
+        "claude-app",
+        "claude-code"
+      ]
+    },
+    {
+      "id": "bo-combo-ban-hang",
+      "name": "Combo Video và Chốt Đơn",
+      "price": 699000,
+      "status": "dang-ban",
+      "summary": "Cả hai bộ Xưởng Video Bán Hàng và Chốt Đơn và Lãi Thật, rẻ hơn mua lẻ 99.000đ.",
+      "items": [
+        "8 skill có công cụ chạy thật",
+        "Cập nhật miễn phí cho hai bộ này"
+      ],
+      "platforms": [
+        "claude-app",
+        "claude-code"
+      ]
+    },
+    {
       "id": "bo-content-marketing",
       "name": "Content & Marketing tiếng Việt",
       "price": 299000,
