@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
     <div class="legal-grid">
       <div>
         <h2>{site.company}</h2>
-        <p style="margin:0 0 4px"><b>Mã số doanh nghiệp / MST:</b> {site.taxCode}{site.licenseIssueDate && <> · cấp lần đầu ngày {site.licenseIssueDate}</>}{site.licenseIssuePlace && <> tại {site.licenseIssuePlace}</>}</p>
+        <p style="margin:0 0 4px"><b>Mã số doanh nghiệp / MST:</b> {site.taxCode}{site.licenseIssueDate && <> · đăng ký lần đầu ngày {site.licenseIssueDate}</>}{site.licenseIssuePlace && <> · nơi cấp: {site.licenseIssuePlace}</>}</p>
         <p style="margin:0 0 4px"><b>Địa chỉ trụ sở:</b> {site.address}</p>
         <p style="margin:0 0 4px"><b>Người đại diện theo pháp luật:</b> {site.representativeName} ({site.representativeTitle})</p>
         <p style="margin:0"><b>Hotline:</b> <a href={`tel:${site.hotline.replace(/[^0-9+]/g, '')}`}>{site.hotline}</a> · <b>Email:</b> <a href={`mailto:${site.email}`}>{site.email}</a></p>

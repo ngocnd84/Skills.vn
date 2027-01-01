@@ -2,16 +2,18 @@
 import Base from '../layouts/Base.astro';
 import OrderDialog from '../components/OrderDialog.astro';
 import products from '../data/products.json';
+import site from '../data/site.json';
 import { vnd, breadcrumb, PLATFORMS as platforms } from '../lib/site.js';
+const open = site.orderingOpen;
 const STATUS = { 'dang-ban': 'Đang bán', 'sap-ra': 'Sắp ra mắt' };
 const faq = [
   ['Tôi nhận skill bằng cách nào?', 'Sau khi chuyển khoản, hệ thống tự xác nhận trong vài giây. Chúng tôi gửi file skill và hướng dẫn cài qua email trong giờ làm việc, thường trong 30 phút. Thành viên Pro được mời vào nhóm Zalo hỗ trợ.'],
   ['Dùng được trên AI nào?', 'Skill viết theo chuẩn SKILL.md mở, dùng được trên app Claude, Claude Code, Codex và các agent đọc chuẩn này. Workflow n8n dùng cho n8n bản cloud hoặc tự host.'],
   ['Hết hạn gói Pro thì sao?', 'Bạn giữ các bản skill đã tải. Chỉ dừng nhận bản cập nhật và bộ mới. Gói Pro không tự gia hạn, không trừ tiền tự động.'],
   ['Có hoàn tiền không?', 'Nếu skill không cài được trên công cụ đã ghi trong mô tả và chúng tôi không hỗ trợ được trong 7 ngày, bạn được hoàn tiền.'],
-  ['Công ty cần hoá đơn VAT?', 'Gói Pro đội nhóm có hoá đơn VAT. Với gói khác, nhắn chúng tôi thông tin công ty sau khi thanh toán.'],
+  ['Công ty cần hoá đơn VAT?', 'Có với mọi gói. Gửi tên công ty, mã số thuế, địa chỉ và mã đơn cho chúng tôi sau khi thanh toán.'],
 ];
-const offer = (price) => ({ '@type': 'Offer', price, priceCurrency: 'VND', availability: 'https://schema.org/InStock', url: 'https://skills.vn/pro', seller: { '@type': 'Organization', name: 'skills.vn' } });
+const offer = (price) => ({ '@type': 'Offer', price, priceCurrency: 'VND', availability: open ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', url: 'https://skills.vn/pro', seller: { '@type': 'Organization', name: 'skills.vn' } });
 const productLd = [
   ...products.packs.filter((p) => p.status === 'dang-ban').map((p) => ({ '@context': 'https://schema.org', '@type': 'Product', name: `Bộ skill ${p.name}`, description: p.summary, brand: { '@type': 'Brand', name: 'skills.vn' }, offers: offer(p.price) })),
   ...products.plans.map((p) => ({ '@context': 'https://schema.org', '@type': 'Product', name: `skills.vn ${p.name}`, description: `${p.for}. ${p.includes.join(', ')}.`, brand: { '@type': 'Brand', name: 'skills.vn' }, offers: offer(p.price) })),
@@ -35,12 +37,12 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
           </div>
           <div>
-            <p class={`status ${p.status}`} style="margin:0">{STATUS[p.status]}</p>
+            <p class={`status ${p.status}`} style="margin:0">{p.status === 'dang-ban' && !open ? 'Sắp mở bán' : STATUS[p.status]}</p>
             <p style="margin:2px 0 0;font-size:0.88rem" class="muted">{p.platforms.map((x) => platforms[x]).join(', ')}</p>
           </div>
           <div>
             <p style="margin:0 0 8px;font-weight:700;font-size:1.2rem">{vnd(p.price)}</p>
-            {p.status === 'dang-ban'
+            {p.status === 'dang-ban' && open
               ? <button class="btn btn-primary" data-order={p.id} data-name={p.name} data-price={vnd(p.price)}>Mua bộ này</button>
               : <button class="btn btn-ghost" data-order={p.id} data-name={p.name} data-mode="waitlist">Báo tôi khi ra mắt</button>}
           </div>
@@ -60,10 +62,11 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           <p class="price">{vnd(p.price)}</p>
           <p class="muted" style="margin:0">{p.period}</p>
           <ul>{p.includes.map((i) => <li>{i}</li>)}</ul>
-          <button class={`btn ${p.highlight ? 'btn-ink' : 'btn-ghost'}`} data-order={p.id} data-name={p.name} data-price={vnd(p.price)}>Đăng ký {p.name}</button>
+          <button class={`btn ${p.highlight ? 'btn-ink' : 'btn-ghost'}`} data-order={p.id} data-name={p.name} data-price={vnd(p.price)} data-mode={open ? undefined : 'waitlist'}>{open ? `Đăng ký ${p.name}` : 'Báo tôi khi mở bán'}</button>
         </div>
       ))}
     </div>
+    <p class="muted" style="margin:16px 0 0">{site.vatIncluded ? 'Giá đã bao gồm thuế GTGT (nếu có)' : 'Giá chưa bao gồm thuế GTGT'}, không có phí vận chuyển. Xem <a href="/chinh-sach-gia">chính sách giá</a> và <a href="/chinh-sach-hoan-tien-cham-dut-dich-vu">hoàn tiền</a>.</p>
   </section>
 
   <section class="wrap section" style="padding-top:8px">

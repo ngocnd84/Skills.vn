@@ -1,6 +1,9 @@
 import { sellable, json, clean, newOrderCode, notifyTelegram, vnd } from '../../../lib/server.js';
+import site from '../../../src/data/site.json';
 
 export async function onRequestPost({ request, env }) {
+  // Công tắc nhận đơn: đặt orderingOpen = false trong src/data/site.json để tạm ngừng bán.
+  if (!site.orderingOpen) return json({ error: 'skills.vn đang tạm ngừng nhận đơn. Bạn để lại email, chúng tôi báo khi mở bán.' }, 503);
   if (!env.DB) return json({ error: 'Hệ thống thanh toán chưa được cấu hình.' }, 503);
   if (!env.BANK_ACCOUNT || !env.BANK_CODE) return json({ error: 'Chưa cấu hình tài khoản nhận tiền.' }, 503);
 
