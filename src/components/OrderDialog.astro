@@ -78,7 +78,7 @@ import FormNote from './FormNote.astro';
       if (buying) {
         const out = await post('/api/orders', { ...data, consent: true });
         leaving = true;
-        location.href = `/thanh-toan?ma=${encodeURIComponent(out.code)}`;
+        location.href = `/thanh-toan?${new URLSearchParams({ ma: out.code, k: out.key })}`;
         return;
       }
       await post('/api/leads', { type: 'cho-ra-mat', name: data.name, email: data.email, phone: data.phone, need: data.productId, xac_nhan_phu: data.xac_nhan_phu });

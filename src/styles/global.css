@@ -328,3 +328,6 @@ dialog::backdrop { background: rgba(8, 20, 14, 0.55); }
   .fav { width: 40px; height: 40px; }
   .search input { font-size: 1rem; }
 }
+.pay-files { list-style: none; margin: 18px 0 10px; padding: 0; display: grid; gap: 10px; }
+.pay-files li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pay-files .btn { white-space: normal; overflow-wrap: anywhere; }

@@ -83,6 +83,17 @@ Sau khi thêm biến hoặc binding, vào **Deployments** → **Retry deployment
 
 ---
 
+## Bật gửi file tự động (làm một lần, TRƯỚC khi đưa nhánh `gui-file-tu-dong` lên main)
+
+1. Cloudflare → **Workers & Pages → Plans**: bật **Workers Paid** (5 USD/tháng, gồm 3.000 email). Gói miễn phí chỉ gửi được tới địa chỉ đã xác minh.
+2. **R2**: đăng ký rồi tạo kho tên `skillsvn-goi`, để riêng tư. Thiếu kho này thì mọi lần build trên main đều lỗi.
+3. **Email Service → Email Sending → Onboard Domain**: chọn `skills.vn`, để Cloudflare tự thêm bản ghi DNS.
+4. Chạy lại `schema.sql` trên D1 (chỉ thêm bảng `deliveries`, không đụng bảng cũ).
+5. Tải file .zip của từng bộ lên kho, rồi mới gộp vào main.
+6. Chuyển khoản thử một đơn thật giá nhỏ.
+
+---
+
 ## Việc hằng ngày
 
 **Thêm hoặc sửa skill trong thư viện:** sửa trực tiếp `src/data/skills.json` (mỗi skill một khối: `slug`, `name`, `category`, `categorySlug`, `description`, `skillMd`, `prompt`...). Ngành ở `src/data/categories.json`, bot ở `bots.json`, team ở `teams.json`, sách ở `books.json`. Đẩy lên GitHub là Cloudflare tự build lại.
@@ -97,9 +108,16 @@ Sau khi thêm biến hoặc binding, vào **Deployments** → **Retry deployment
 
 **Mở, tắt nhận đơn:** `orderingOpen` trong `src/data/site.json`. Chỉ mở khi Sở Công Thương đã xác nhận.
 
-**Khi có đơn đã thanh toán:** Telegram báo "ĐÃ THANH TOÁN" kèm tên, SĐT, email → gửi file skill cho khách. Xem toàn bộ đơn trong D1 Console:
+**Khi có đơn đã thanh toán:** hệ thống tự gửi email kèm link tải, và trang đơn hàng của khách hiện nút tải ngay. Telegram báo "ĐÃ THANH TOÁN". Chỉ phải làm tay khi Telegram báo dấu ❗ (không gửi được), lúc đó chuyển link tải trong tin cho khách qua Zalo. Email lỗi được gửi lại 7 lần trong khoảng 22 giờ.
+
+**Đưa file lên bán:** Cloudflare → **R2** → `skillsvn-goi` → tạo thư mục trùng mã sản phẩm trong `products.json` (ví dụ `bo-video-ban-hang`) → tải file .zip vào. Thay file mới là khách cũ tải được bản mới bằng link cũ. Không đưa file trả phí lên GitHub, vì kho code để công khai.
+
+**Hoàn tiền thì khoá link tải:** `UPDATE orders SET status = 'refunded' WHERE code = 'SKV...';`
+
+Xem toàn bộ đơn trong D1 Console:
 ```sql
-SELECT code, product_name, amount, status, name, phone, email, created_at FROM orders ORDER BY created_at DESC LIMIT 50;
+SELECT o.code, o.product_name, o.amount, o.status, d.status AS gui_file, d.error, d.downloads, o.name, o.phone, o.email, o.created_at
+FROM orders o LEFT JOIN deliveries d ON d.order_code = o.code ORDER BY o.created_at DESC LIMIT 50;
 ```
 
 ## Chạy trên máy
@@ -117,8 +135,8 @@ npm run preview   # = npm run build && wrangler dev, chạy cả trang tĩnh và
 ```
 src/data/        skills.json, categories.json, bots.json, teams.json, books.json, quiz.json (nội dung), products.json (giá), site.json
 src/pages/       trang chủ, thư viện, chi tiết skill, Pro, dịch vụ, thanh toán, hướng dẫn, điều khoản
-functions/api/   orders (tạo/xem đơn), sepay (webhook), leads (form liên hệ)
-lib/server.js    mã dùng chung cho functions
+functions/api/   orders (tạo/xem đơn), sepay (webhook), tai (tải file đã mua), leads (form liên hệ)
+lib/             server.js mã dùng chung; giao-hang.js gửi file sau thanh toán; email-don.js nội dung email; don-mau.js đơn mẫu cho bản xem trước
 src/lib/         tìm kiếm, tạo file .zip, form, trang thanh toán (chạy trên trình duyệt)
 scripts/         check-data.mjs kiểm dữ liệu; merge-skills.mjs gộp skill mới. build-data.mjs GHI ĐÈ về bản gốc 120 skill, không chạy.
 tests/           bài kiểm tra tự động

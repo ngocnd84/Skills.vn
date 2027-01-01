@@ -17,8 +17,19 @@
   "ratelimits": [
     { "name": "API_LIMITER", "namespace_id": "7701", "simple": { "limit": 10, "period": 60 } }
   ],
-  // Bản xem trước của nhánh phụ: cố ý không gắn cơ sở dữ liệu, để thử web không đụng đơn hàng thật.
-  "previews": {},
+  // Kho file trả phí, để riêng tư. PHẢI tạo kho này trước khi đưa bản này lên main, không thì Cloudflare báo lỗi khi build.
+  "r2_buckets": [
+    { "binding": "KHO", "bucket_name": "skillsvn-goi" }
+  ],
+  // Gửi email giao hàng. Chỉ được gửi từ địa chỉ này.
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["info@skills.vn"] }
+  ],
+  // 5 phút một lần, gửi nốt email giao hàng còn sót.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Bản xem trước của nhánh phụ: cố ý không gắn cơ sở dữ liệu, kho file hay email, để thử web không đụng đơn hàng thật.
+  // DON_MAU bật một đơn mẫu để xem trang tải file và email.
+  "previews": { "vars": { "DON_MAU": "1" } },
   "observability": { "enabled": true },
   // Biến công khai. Biến bí mật (SEPAY_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN...) đặt trong
   // Cloudflare → skills-vn → Settings → Variables and Secrets, không ghi vào đây.

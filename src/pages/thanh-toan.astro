@@ -11,6 +11,10 @@ import site from '../data/site.json';
         <h1 style="font-size:1.8rem" id="pay-title">Quét mã để chuyển khoản</h1>
         <p class="muted" id="pay-guide">Mở app ngân hàng, quét mã QR. Số tiền và nội dung đã điền sẵn, bạn giữ nguyên nội dung để hệ thống nhận ra đơn.</p>
         <p class="pay-status" id="pay-status" role="status" aria-live="polite"></p>
+        <div id="pay-files-box" hidden>
+          <ul class="pay-files" id="pay-files"></ul>
+          <p class="muted"><a href="/huong-dan">Xem cách cài</a>. Link tải dành riêng cho bạn, đừng chia sẻ cho người khác.</p>
+        </div>
         <dl class="facts" style="margin:18px 0">
           <dt>Mã đơn</dt><dd><strong id="pay-order"></strong></dd>
           <dt>Sản phẩm</dt><dd id="pay-product"></dd>
@@ -22,7 +26,7 @@ import site from '../data/site.json';
           <dt>Chủ tài khoản</dt><dd id="pay-owner"></dd>
           <dt>Nội dung</dt><dd><strong id="pay-code"></strong> <button type="button" class="btn btn-ghost btn-sm" id="copy-code" data-copy-msg="Đã chép nội dung chuyển khoản">Chép</button></dd>
         </dl>
-        <p class="muted" style="font-size:0.92rem">Lưu lại đường dẫn trang này để xem đơn sau. Cần giúp: <a href={`tel:${site.hotline.replace(/[^0-9+]/g, '')}`}>{site.hotline}</a> hoặc <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p class="muted" style="font-size:0.92rem">Lưu lại đường dẫn trang này để xem đơn hoặc tải lại sau. Cần giúp: <a href={`tel:${site.hotline.replace(/[^0-9+]/g, '')}`}>{site.hotline}</a> hoặc <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </div>
     </div>
     <div class="prose measure" id="pay-error" hidden>

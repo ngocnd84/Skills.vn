@@ -26,6 +26,19 @@ CREATE TABLE IF NOT EXISTS payments (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Giao file sau thanh toán. status: cho (chưa gửi xong) | xong | loi (thôi gửi, cần người xử lý).
+CREATE TABLE IF NOT EXISTS deliveries (
+  order_code TEXT PRIMARY KEY,
+  token TEXT NOT NULL,
+  months INTEGER,
+  status TEXT NOT NULL DEFAULT 'cho',
+  tries INTEGER NOT NULL DEFAULT 0,
+  next_at TEXT,
+  sent_at TEXT,
+  error TEXT,
+  downloads INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE TABLE IF NOT EXISTS leads (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   type TEXT,

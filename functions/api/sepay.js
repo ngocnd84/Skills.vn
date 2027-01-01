@@ -1,5 +1,6 @@
 // Webhook SePay gọi mỗi khi tài khoản nhận tiền. Cấu hình URL: https://skills.vn/api/sepay
 import { json, verifySepay, notifyTelegram, vnd, ORDER_PREFIX } from '../../lib/server.js';
+import { deliver } from '../../lib/giao-hang.js';
 
 export async function onRequestPost({ request, env, waitUntil }) {
   const raw = await request.text();
@@ -30,7 +31,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     if (fresh) notify(`💸 Nhận ${vnd(amount)} nhưng không có mã đơn SKV.\nNội dung: ${tx.content || ''}`);
     return json({ success: true, matched: false });
   }
-  const order = await env.DB.prepare('SELECT code, product_name, amount, name, phone, email, status FROM orders WHERE code = ?').bind(code).first();
+  const order = await env.DB.prepare('SELECT code, product_id, product_name, amount, name, phone, email, status FROM orders WHERE code = ?').bind(code).first();
   if (!order) {
     if (fresh) notify(`💸 Nhận ${vnd(amount)} với mã ${code} nhưng không thấy đơn này.`);
     return json({ success: true, matched: false });
@@ -52,11 +53,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json({ success: true, underpaid: true });
   }
 
-  // Chỉ lần đổi sang "paid" đầu tiên mới báo gửi hàng.
+  // Chỉ lần đổi sang "paid" đầu tiên mới báo và gửi file.
   const done = await env.DB.prepare("UPDATE orders SET status = 'paid', paid_amount = ?, sepay_id = ?, paid_at = datetime('now') WHERE code = ? AND status <> 'paid'").bind(total, sepayId, code).run();
   if (done.meta?.changes) {
     const extra = total > order.amount ? `\nKhách chuyển thừa ${vnd(total - order.amount)}, cần hoàn lại.` : '';
-    notify(`✅ ĐÃ THANH TOÁN ${code}\n${order.product_name} — ${vnd(total)}\n${order.name} | ${order.phone} | ${order.email}${extra}\n→ Gửi skill cho khách.`);
+    notify(`✅ ĐÃ THANH TOÁN ${code}\n${order.product_name} — ${vnd(total)}\n${order.name} | ${order.phone} | ${order.email}${extra}\nHệ thống đang tự gửi link tải cho khách.${order.product_id.startsWith('pro-') ? '\n→ Mời khách vào nhóm Zalo hỗ trợ.' : ''}`);
+    waitUntil(deliver(env, code).catch((err) => console.error('giao hàng lỗi', code, err?.message)));
   }
   return json({ success: true });
 }
