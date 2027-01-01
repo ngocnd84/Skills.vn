@@ -37,6 +37,8 @@
       "status": "dang-ban",
       "summary": "Biến AI thành người viết content bán hàng: 14 công thức (AIDA, PAS, FAB, 4Cs…), 18 hiệu ứng tâm lý, 10 kỹ thuật NLP, tự chọn công thức theo sản phẩm và kênh.",
       "items": ["14 công thức content", "18 hiệu ứng tâm lý", "10 kỹ thuật NLP copywriting", "Mẫu cho Facebook, TikTok, Zalo, landing page"],
+      "promote": false,
+      "categories": ["viet-noi-dung", "marketing-ban-hang", "video-sang-tao"],
       "platforms": ["claude-app", "claude-code", "codex"]
     },
     {
@@ -46,6 +48,8 @@
       "status": "sap-ra",
       "summary": "Excel/CSV có dữ liệu tiếng Việt, chuẩn hoá địa chỉ cũ và mới sau sáp nhập đơn vị hành chính, báo cáo nội bộ đúng định dạng Việt Nam.",
       "items": ["Xử lý Excel tiếng Việt", "Đối chiếu địa chỉ cũ – mới", "Mẫu báo cáo nội bộ"],
+      "promote": true,
+      "categories": ["hanh-chinh-cong-vu", "du-lieu-phan-tich", "tai-chinh-ke-toan", "nhan-su-tuyen-dung", "bat-dong-san", "logistics-van-tai", "xay-dung-noi-that", "san-xuat", "bao-hiem-ngan-hang"],
       "platforms": ["claude-app", "claude-code"]
     },
     {
@@ -55,6 +59,8 @@
       "status": "sap-ra",
       "summary": "Cho chủ doanh nghiệp làm sản phẩm số: nghiên cứu sản phẩm mẫu trước khi build, quy trình 6 cổng duyệt ý tưởng, viết PRD, ra quyết định khi phân vân.",
       "items": ["Buy-before-build", "Quy trình 6 cổng sản phẩm", "Viết PRD và giao việc dev", "Ra quyết định có chính kiến"],
+      "promote": true,
+      "categories": ["kinh-doanh-khoi-nghiep", "lap-trinh"],
       "platforms": ["claude-app", "claude-code"]
     },
     {
@@ -64,6 +70,8 @@
       "status": "sap-ra",
       "summary": "Workflow nối các dịch vụ người Việt dùng hằng ngày: Zalo OA, SePay, Google Sheets, GHN, Shopee. Mỗi workflow kèm video cài đặt.",
       "items": ["Zalo OA tự trả lời", "Đối soát chuyển khoản SePay", "Đồng bộ đơn Shopee về Sheets", "Tạo vận đơn GHN"],
+      "promote": true,
+      "categories": ["thuong-mai-dien-tu", "marketing-ban-hang", "fnb-nha-hang-cafe", "thoi-trang-lam-dep", "du-lich-khach-san", "o-to-xe-may"],
       "platforms": ["n8n"]
     }
   ],

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SkillCard from '../../components/SkillCard.astro';
+import PackCta from '../../components/PackCta.astro';
 import { skills, categoryBySlug, skillsIn, similarSkills, breadcrumb, fitTitle, clip, num, sentence, SITE } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -68,6 +69,7 @@ const title = fitTitle(`${s.name}: Claude Skill & prompt tiếng Việt`, `${s.n
           </ul>
           <p class="muted" style="margin-top:12px">Lần đầu dùng skill? Xem <a href="/huong-dan">hướng dẫn cài từng bước</a>.</p>
         </section>
+        <PackCta category={cat.slug} />
 
         <section>
           <h2>Khi nào dùng</h2>

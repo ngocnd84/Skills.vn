@@ -1,0 +1,32 @@
+---
+// Khối giới thiệu bộ trả phí (hoặc dịch vụ viết riêng) hợp với ngành của trang đang xem.
+import { packFor, packStatus, service } from '../lib/ban-hang.js';
+import { vnd } from '../lib/site.js';
+const { category } = Astro.props;
+const pack = packFor(category);
+const own = service('viet-rieng');
+---
+<aside class="pack-cta" aria-label="Sản phẩm trả phí">
+  {pack ? (
+    <>
+      <p class="top"><b>Bộ {pack.name}</b><span>{packStatus(pack)}</span></p>
+      <p>{pack.summary}</p>
+      <p class="buy"><b>{vnd(pack.price)}</b><a class="btn btn-ghost btn-sm" href={`/pro#${pack.id}`}>Xem bộ này</a></p>
+    </>
+  ) : (
+    <>
+      <p class="top"><b>{own.name}</b></p>
+      <p>{own.summary}</p>
+      <p class="buy"><b>{own.price}</b><a class="btn btn-ghost btn-sm" href="/dich-vu?can=viet-rieng#lien-he">Hỏi giá cho việc của bạn</a></p>
+    </>
+  )}
+</aside>
+<style>
+  .pack-cta { border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--card); padding: 18px 20px; margin: 24px 0; }
+  .pack-cta p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+  .pack-cta .top { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+  .pack-cta .top b { color: var(--ink); font-size: 1.05rem; }
+  .pack-cta .top span { color: var(--amber); font-weight: 700; font-size: 0.85rem; }
+  .pack-cta .buy { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0; }
+  .pack-cta .buy b { color: var(--ink); font-size: 1.1rem; }
+</style>

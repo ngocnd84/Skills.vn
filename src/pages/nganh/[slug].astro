@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SkillCard from '../../components/SkillCard.astro';
+import PackCta from '../../components/PackCta.astro';
 import BotCard from '../../components/BotCard.astro';
 import { categories, skillsIn, botsIn, teams, breadcrumb, itemListLd, faqLd, fitTitle, clip } from '../../lib/site.js';
 
@@ -27,6 +28,7 @@ const faq = [
     <h1 style="font-size:clamp(1.9rem,4.5vw,3rem)">{c.title}</h1>
     <p class="lead">{c.intro}</p>
     {c.note && <p class="notice measure">{c.note}</p>}
+    <PackCta category={c.slug} />
     <form class="search search-sm" role="search" action="/thu-vien" id="loc-nganh">
       <input type="hidden" name="nganh" value={c.slug} />
       <label class="sr-only" for="nganh-q">Tìm trong ngành {c.name}</label>

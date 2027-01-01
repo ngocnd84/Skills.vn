@@ -3,10 +3,13 @@ import Base from '../layouts/Base.astro';
 import OrderDialog from '../components/OrderDialog.astro';
 import products from '../data/products.json';
 import site from '../data/site.json';
+import { minPack, minPlan, service } from '../lib/ban-hang.js';
 import { vnd, num, counts, breadcrumb, PLATFORMS as platforms } from '../lib/site.js';
 const open = site.orderingOpen;
 const STATUS = { 'dang-ban': 'Đang bán', 'sap-ra': 'Sắp ra mắt' };
 const faq = [
+  ['Mua Skill Claude ở skills.vn giá bao nhiêu?', `Mỗi bộ skill từ ${vnd(minPack)}, trả một lần và dùng trọn đời. Gói Pro từ ${vnd(minPlan)} mỗi tháng, có mọi bộ đang bán. Dịch vụ viết skill riêng cho công ty ${service('viet-rieng').price.toLowerCase()}.`],
+  ['Thư viện đã miễn phí, khi nào nên mua?', 'Skill miễn phí hợp với một việc lẻ: một bài đăng, một bảng tính, một email. Nên mua bộ khi bạn làm cùng một loại việc hằng tuần và cần nhiều bước đi cùng nhau. Hãy thử skill miễn phí trước, thấy chưa đủ rồi mới mua.'],
   ['Tôi nhận skill bằng cách nào?', 'Sau khi chuyển khoản, hệ thống tự xác nhận trong vài giây. Chúng tôi gửi file skill và hướng dẫn cài qua email trong giờ làm việc, thường trong 30 phút. Thành viên Pro được mời vào nhóm Zalo hỗ trợ.'],
   ['Dùng được trên AI nào?', 'Skill viết theo chuẩn SKILL.md mở, dùng được trên app Claude, Claude Code, Codex và các agent đọc chuẩn này. Workflow n8n dùng cho n8n bản cloud hoặc tự host.'],
   ['Hết hạn gói Pro thì sao?', 'Bạn giữ các bản skill đã tải. Chỉ dừng nhận bản cập nhật và bộ mới. Gói Pro không tự gia hạn, không trừ tiền tự động.'],
@@ -21,21 +24,21 @@ const productLd = !open ? [] : [
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base jsonLd={[...productLd, faqLd, breadcrumb([['Trang chủ', '/'], ['Gói Pro', '/pro']])]} title="Gói Pro: Claude Skill tiếng Việt cho nghiệp vụ" description="Bộ skill AI tự viết cho doanh nghiệp Việt: content bán hàng, Excel tiếng Việt, workflow Zalo, SePay. Mua lẻ từng bộ hoặc dùng gói Pro, cập nhật hằng tháng.">
+<Base jsonLd={[...productLd, faqLd, breadcrumb([['Trang chủ', '/'], ['Gói Pro', '/pro']])]} title="Mua Skill Claude tiếng Việt: bộ skill và gói Pro" description={`Giá Skill Claude tiếng Việt: mỗi bộ từ ${vnd(minPack)}, gói Pro từ ${vnd(minPlan)} mỗi tháng. So bản miễn phí với bản trả phí trước khi mua.`}>
   <section class="hero wrap" style="padding-bottom:12px">
-    <h1 style="max-width:20ch">Bộ skill viết riêng cho cách người Việt làm việc</h1>
-    <p class="lead">Skill miễn phí trên mạng phần lớn viết cho thị trường Mỹ. Gói Pro là các bộ skill chúng tôi tự viết và tự dùng cho doanh nghiệp của mình: xưng hô, kênh bán, biểu mẫu và quy định của Việt Nam.</p>
+    <h1 style="max-width:20ch">Mua Skill Claude tiếng Việt cho công việc kinh doanh</h1>
+    <p class="lead">Mỗi bộ gom các skill cần cho một nghiệp vụ, theo cách xưng hô, kênh bán, biểu mẫu và quy định của Việt Nam. Từ {vnd(minPack)} mỗi bộ, hoặc {vnd(minPlan)} mỗi tháng cho tất cả bộ đang bán.</p>
   </section>
 
   {!open && (
     <div class="wrap"><p class="notice" style="margin:0">skills.vn chưa nhận đơn. Bấm "Báo tôi khi mở bán" và để lại email, chúng tôi báo bạn ngay khi bán được. <a href="/thu-vien">{num(counts.skills)} skill trong thư viện</a> vẫn miễn phí.</p></div>
   )}
 
-  <section class="wrap section" style="padding-top:24px">
+  <section class="wrap section" id="cac-bo" style="padding-top:24px">
     <div class="section-head"><h2>Các bộ skill</h2><p class="muted">Mua lẻ dùng trọn đời, hoặc có tất cả trong gói Pro.</p></div>
     <ul class="packs">
       {products.packs.map((p) => (
-        <li class="pack">
+        <li class="pack" id={p.id} style="scroll-margin-top:90px">
           <div>
             <h3 style="margin-bottom:4px">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
             <p class="muted" style="margin:0">{p.summary}</p>
@@ -75,6 +78,21 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     <p class="muted" style="margin:16px 0 0">{site.vatIncluded ? 'Giá đã bao gồm thuế GTGT (nếu có)' : 'Giá chưa bao gồm thuế GTGT'}, không có phí vận chuyển. Xem <a href="/chinh-sach-gia">chính sách giá</a> và <a href="/chinh-sach-hoan-tien-cham-dut-dich-vu">hoàn tiền</a>.</p>
   </section>
 
+  <section class="wrap section" style="padding-top:8px">
+    <h2>Miễn phí, trả phí hay đặt riêng</h2>
+    <div class="so-sanh" tabindex="0" role="region" aria-label="Bảng so sánh">
+      <table>
+        <thead><tr><td></td><th scope="col">Thư viện miễn phí</th><th scope="col">Bộ skill, gói Pro</th><th scope="col">Viết riêng</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hợp với</th><td>Một việc lẻ</td><td>Một loại việc làm hằng tuần</td><td>Quy trình của công ty bạn</td></tr>
+          <tr><th scope="row">Cài đặt</th><td>Tự cài</td><td>Có hướng dẫn gửi kèm</td><td>Chúng tôi cài cho đội</td></tr>
+          <tr><th scope="row">Giá</th><td>0đ</td><td>Từ {vnd(minPack)} mỗi bộ, hoặc {vnd(minPlan)} mỗi tháng</td><td>{service('viet-rieng').price}</td></tr>
+          <tr><th scope="row">Bắt đầu</th><td><a href="/thu-vien">Tìm skill</a></td><td><a href="#cac-bo">Chọn bộ</a></td><td><a href="/dich-vu?can=viet-rieng#lien-he">Hỏi giá</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="section section-alt">
     <div class="wrap">
       <h2>Mua và nhận skill thế nào</h2>
@@ -99,3 +117,9 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   </section>
   <OrderDialog />
 </Base>
+<style>
+  .so-sanh { overflow-x: auto; margin-top: 16px; }
+  .so-sanh table { width: 100%; min-width: 620px; border-collapse: collapse; }
+  .so-sanh th, .so-sanh td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+  .so-sanh tbody th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+</style>

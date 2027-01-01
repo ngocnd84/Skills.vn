@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import SkillCard from '../components/SkillCard.astro';
 import GopSkill from '../components/GopSkill.astro';
 import site from '../data/site.json';
-import { categories, featured, bots, teams, books, counts, num, skillsIn, itemListLd, faqLd, SITE } from '../lib/site.js';
+import { promoted, packStatus, minPack, minPlan, service } from '../lib/ban-hang.js';
+import { categories, featured, bots, teams, books, counts, num, vnd, skillsIn, itemListLd, faqLd, SITE } from '../lib/site.js';
 
 const suggestions = ['hợp đồng', 'PRD', 'SEO', 'menu', 'tour', 'thuế', 'BĐS', 'xe', 'giáo án', 'Shopee'];
 const faq = [
   ['Claude Skill là gì?', 'Claude Skill là một thư mục có file SKILL.md chứa hướng dẫn cho AI: dùng khi nào, làm theo các bước nào, kiểm tra ra sao. Cài một lần, Claude tự dùng khi việc bạn nhờ khớp với mô tả của skill.'],
-  ['Skill trên skills.vn có mất phí không?', `Toàn bộ ${num(counts.skills)} skill và prompt mẫu trong thư viện đều miễn phí. Gói Pro là các bộ skill chuyên sâu viết riêng cho doanh nghiệp Việt, bán riêng.`],
+  ['Skill trên skills.vn có mất phí không?', `Toàn bộ ${num(counts.skills)} skill và prompt mẫu trong thư viện đều miễn phí. Bộ skill trả phí bán riêng, từ ${vnd(minPack)} mỗi bộ, hoặc gói Pro từ ${vnd(minPlan)} mỗi tháng.`],
   ['Dùng skill với ChatGPT hay Gemini được không?', 'Được. File SKILL.md cài trực tiếp cho Claude và Claude Code. Với ChatGPT, Gemini hay Copilot, bạn chép phần prompt mẫu trên mỗi trang skill và dán vào khung chat.'],
   ['Tôi có thể góp skill của mình không?', 'Có. Gửi skill qua form góp skill ở cuối trang. Chúng tôi đọc, thử và đăng lên thư viện kèm tên bạn nếu bạn đồng ý.'],
 ];
@@ -31,7 +32,8 @@ const webLd = {
 };
 ---
 <Base
-  description={`${num(counts.skills)} Claude Skill và prompt tiếng Việt cho ${counts.categories} ngành: viết content, hợp đồng, thuế, bất động sản, Shopee, giáo án. Tải về cài hoặc chép prompt miễn phí.`}
+  title="Skill Claude tiếng Việt: tải miễn phí, có bộ trả phí"
+  description={`${num(counts.skills)} Claude Skill và prompt tiếng Việt miễn phí cho ${counts.categories} ngành. Cần làm trọn một nghiệp vụ thì có bộ trả phí từ ${vnd(minPack)} và dịch vụ cài đặt.`}
   jsonLd={[orgLd, webLd, itemListLd(featured, 'Skill nổi bật'), faqLd(faq)]}
 >
   <section class="hero-grid">
@@ -61,6 +63,24 @@ const webLd = {
       <a class="btn btn-ghost" href="/thu-vien">Xem cả {num(counts.skills)} skill</a>
     </div>
     <ul class="grid">{featured.map((s) => <SkillCard skill={s} />)}</ul>
+  </section>
+
+  <section class="wrap section" id="bo-tra-phi" style="padding-top:8px">
+    <div class="section-head">
+      <div><p class="eyebrow">Bộ trả phí</p><h2>Cần làm trọn một nghiệp vụ?</h2></div>
+      <a class="btn btn-ghost" href="/pro">So sánh và xem giá</a>
+    </div>
+    <ul class="grid">
+      {promoted.map((p) => (
+        <li class="card">
+          <p class="card-sub" style="margin:0">{packStatus(p)}</p>
+          <h3><a href={`/pro#${p.id}`}>{p.name}</a></h3>
+          <p style="margin:0;color:var(--muted);font-size:0.93rem">{p.summary}</p>
+          <p style="margin:auto 0 0;font-weight:700;font-size:1.15rem">{vnd(p.price)}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="muted" style="margin:16px 0 0">Muốn có người cài và hướng dẫn cho cả đội? <a href="/dich-vu">Dịch vụ cài đặt</a>, {service('cai-dat').price.toLowerCase()}.</p>
   </section>
 
   <section class="section section-alt">
