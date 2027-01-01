@@ -301,6 +301,7 @@ dialog::backdrop { background: rgba(8, 20, 14, 0.55); }
 .lib-filters .result-meta { margin: 0 0 0 auto; }
 .lib-cat { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
 .lib-cat select { font: inherit; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; max-width: 220px; }
+#lib-list[aria-busy] { opacity: 0.35; }
 .lib-more { text-align: center; margin-top: 24px; }
 .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ways li { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius-m); padding: 18px; background: var(--card); }

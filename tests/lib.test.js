@@ -14,7 +14,8 @@ const docs = ['Soạn hợp đồng thuê nhà', 'Kê khai thuế hộ kinh doan
 const find = (q) => search(docs, q).map((d) => d.name);
 
 test('tìm kiếm phân biệt dấu khi gõ có dấu', () => {
-  assert.deepEqual(find('thuế'), ['Kê khai thuế hộ kinh doanh']);
+  const nhieu = ['Thuế A', 'Thuế B', 'Thuế C', 'Thuê D'].map((name) => ({ name, doc: makeDoc(name) }));
+  assert.deepEqual(search(nhieu, 'thuế').map((d) => d.name), ['Thuế A', 'Thuế B', 'Thuế C']);
   assert.deepEqual(find('thue'), ['Soạn hợp đồng thuê nhà', 'Kê khai thuế hộ kinh doanh']);
 });
 test('tìm kiếm: từ ngắn khớp cả từ, cụm từ, viết tắt', () => {
@@ -22,6 +23,8 @@ test('tìm kiếm: từ ngắn khớp cả từ, cụm từ, viết tắt', () =
   assert.deepEqual(find('hợp đồng'), ['Soạn hợp đồng thuê nhà']);
   assert.deepEqual(find('BĐS'), ['Đăng tin bất động sản']);
   assert.deepEqual(find('nhà thuê'), ['Soạn hợp đồng thuê nhà']);
+  assert.deepEqual(find('phong thủy'), ['Hướng dẫn xem phong thuỷ']);
+  assert.deepEqual(find('hợp đòng'), ['Soạn hợp đồng thuê nhà']);
   assert.equal(find('   ').length, docs.length);
   assert.deepEqual(find('zzz'), []);
 });

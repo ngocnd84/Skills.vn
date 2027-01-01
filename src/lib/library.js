@@ -36,10 +36,12 @@ export function initLibrary() {
     const key = [state.q.trim(), state.cat, state.fav ? readFav().join() : '', state.limit].join('|');
     if (key === shownKey) return;
     count.textContent = 'Đang tìm…';
+    list.setAttribute('aria-busy', 'true');
     let all;
     try { all = await load(); } catch {
       if (mine !== turn) return;
       count.textContent = 'Chưa tải được thư viện. Kiểm tra mạng rồi thử lại.';
+      list.removeAttribute('aria-busy');
       return;
     }
     if (mine !== turn) return;
@@ -47,6 +49,7 @@ export function initLibrary() {
     const fav = state.fav ? new Set(readFav()) : null;
     const pool = all.filter((s) => (!state.cat || s.categorySlug === state.cat) && (!fav || fav.has(s.slug)));
     const found = search(pool, state.q);
+    list.removeAttribute('aria-busy');
     list.innerHTML = found.slice(0, state.limit).map((s) => cardHtml(s, 'h2')).join('');
     count.textContent = `${num(found.length)} skill`;
     more.hidden = found.length <= state.limit;

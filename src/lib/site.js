@@ -29,14 +29,14 @@ export const botBySlug = Object.fromEntries(bots.map((b) => [b.slug, b]));
 const byCategory = Map.groupBy(skills, (s) => s.categorySlug);
 export const skillsIn = (slug) => byCategory.get(slug) ?? [];
 
-// Skill gần nhất để gợi ý trên trang chi tiết: ưu tiên danh sách biên tập sẵn cùng ngành, rồi tới mục trùng nhóm và thẻ.
+// Skill gần nhất để gợi ý trên trang chi tiết: cùng ngành, trùng nhóm và thẻ nhiều nhất.
 export function similarSkills(s, limit = 6) {
   const tags = new Set(s.tags.map((t) => t.toLowerCase()));
   return skillsIn(s.categorySlug)
     .filter((x) => x.slug !== s.slug)
     .map((x, i) => ({
       x, i,
-      score: (s.related.includes(x.slug) ? 3 : 0) + (x.subcategory === s.subcategory ? 2 : 0) + 2 * x.tags.filter((t) => tags.has(t.toLowerCase())).length,
+      score: (s.related.includes(x.slug) ? 1 : 0) + (x.subcategory === s.subcategory ? 2 : 0) + 2 * x.tags.filter((t) => tags.has(t.toLowerCase())).length,
     }))
     .sort((a, b) => b.score - a.score || a.i - b.i)
     .slice(0, limit)
