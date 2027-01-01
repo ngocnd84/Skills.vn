@@ -17,6 +17,8 @@
   "ratelimits": [
     { "name": "API_LIMITER", "namespace_id": "7701", "simple": { "limit": 10, "period": 60 } }
   ],
+  // Bản xem trước của nhánh phụ: cố ý không gắn cơ sở dữ liệu, để thử web không đụng đơn hàng thật.
+  "previews": {},
   "observability": { "enabled": true },
   // Biến công khai. Biến bí mật (SEPAY_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN...) đặt trong
   // Cloudflare → skills-vn → Settings → Variables and Secrets, không ghi vào đây.
